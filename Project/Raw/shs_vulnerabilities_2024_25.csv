@@ -1,0 +1,261 @@
+client_group,area,measure,clients,share,base,measure_order
+All clients,Australia,Family and domestic violence,90329,37.0,244363,0
+All clients,Australia,Mental health issue,88797,36.3,244363,1
+All clients,Australia,Problematic drug and/or alcohol use,24560,10.1,244363,2
+All clients,Australia,At least one of these three,146643,60.0,244363,3
+All clients,Australia,None of these three,97720,40.0,244363,4
+All clients,Australian Capital Territory,Family and domestic violence,1509,41.1,3671,0
+All clients,Australian Capital Territory,Mental health issue,2074,56.5,3671,1
+All clients,Australian Capital Territory,Problematic drug and/or alcohol use,572,15.6,3671,2
+All clients,Australian Capital Territory,At least one of these three,2629,71.6,3671,3
+All clients,Australian Capital Territory,None of these three,1042,28.4,3671,4
+All clients,New South Wales,Family and domestic violence,20800,36.6,56896,0
+All clients,New South Wales,Mental health issue,25325,44.5,56896,1
+All clients,New South Wales,Problematic drug and/or alcohol use,6461,11.4,56896,2
+All clients,New South Wales,At least one of these three,36266,63.7,56896,3
+All clients,New South Wales,None of these three,20630,36.3,56896,4
+All clients,Northern Territory,Family and domestic violence,4094,47.3,8647,0
+All clients,Northern Territory,Mental health issue,1115,12.9,8647,1
+All clients,Northern Territory,Problematic drug and/or alcohol use,691,8.0,8647,2
+All clients,Northern Territory,At least one of these three,4777,55.2,8647,3
+All clients,Northern Territory,None of these three,3870,44.8,8647,4
+All clients,Queensland,Family and domestic violence,14027,31.0,45205,0
+All clients,Queensland,Mental health issue,14977,33.1,45205,1
+All clients,Queensland,Problematic drug and/or alcohol use,4150,9.2,45205,2
+All clients,Queensland,At least one of these three,24599,54.4,45205,3
+All clients,Queensland,None of these three,20606,45.6,45205,4
+All clients,South Australia,Family and domestic violence,4500,30.0,14991,0
+All clients,South Australia,Mental health issue,5785,38.6,14991,1
+All clients,South Australia,Problematic drug and/or alcohol use,1463,9.8,14991,2
+All clients,South Australia,At least one of these three,9016,60.1,14991,3
+All clients,South Australia,None of these three,5975,39.9,14991,4
+All clients,Tasmania,Family and domestic violence,1407,24.2,5817,0
+All clients,Tasmania,Mental health issue,2810,48.3,5817,1
+All clients,Tasmania,Problematic drug and/or alcohol use,701,12.1,5817,2
+All clients,Tasmania,At least one of these three,3483,59.9,5817,3
+All clients,Tasmania,None of these three,2334,40.1,5817,4
+All clients,Victoria,Family and domestic violence,36112,40.0,90339,0
+All clients,Victoria,Mental health issue,32493,36.0,90339,1
+All clients,Victoria,Problematic drug and/or alcohol use,8224,9.1,90339,2
+All clients,Victoria,At least one of these three,55425,61.4,90339,3
+All clients,Victoria,None of these three,34914,38.6,90339,4
+All clients,Western Australia,Family and domestic violence,9488,43.7,21691,0
+All clients,Western Australia,Mental health issue,6144,28.3,21691,1
+All clients,Western Australia,Problematic drug and/or alcohol use,3042,14.0,21691,2
+All clients,Western Australia,At least one of these three,12923,59.6,21691,3
+All clients,Western Australia,None of these three,8768,40.4,21691,4
+Clients exiting custody,Australia,Family and domestic violence,1360,15.4,8812,0
+Clients exiting custody,Australia,Mental health issue,3858,43.8,8812,1
+Clients exiting custody,Australia,Problematic drug and/or alcohol use,2272,25.8,8812,2
+Clients exiting custody,Australia,At least one of these three,4792,54.4,8812,3
+Clients exiting custody,Australia,None of these three,4020,45.6,8812,4
+Clients exiting custody,Australian Capital Territory,Family and domestic violence,45,35.7,126,0
+Clients exiting custody,Australian Capital Territory,Mental health issue,86,68.3,126,1
+Clients exiting custody,Australian Capital Territory,Problematic drug and/or alcohol use,55,43.7,126,2
+Clients exiting custody,Australian Capital Territory,At least one of these three,101,80.2,126,3
+Clients exiting custody,Australian Capital Territory,None of these three,25,19.8,126,4
+Clients exiting custody,New South Wales,Family and domestic violence,412,20.2,2037,0
+Clients exiting custody,New South Wales,Mental health issue,1228,60.3,2037,1
+Clients exiting custody,New South Wales,Problematic drug and/or alcohol use,809,39.7,2037,2
+Clients exiting custody,New South Wales,At least one of these three,1457,71.5,2037,3
+Clients exiting custody,New South Wales,None of these three,580,28.5,2037,4
+Clients exiting custody,Northern Territory,Family and domestic violence,29,20.9,139,0
+Clients exiting custody,Northern Territory,Mental health issue,31,22.3,139,1
+Clients exiting custody,Northern Territory,Problematic drug and/or alcohol use,31,22.3,139,2
+Clients exiting custody,Northern Territory,At least one of these three,70,50.4,139,3
+Clients exiting custody,Northern Territory,None of these three,69,49.6,139,4
+Clients exiting custody,Queensland,Family and domestic violence,233,26.1,892,0
+Clients exiting custody,Queensland,Mental health issue,346,38.8,892,1
+Clients exiting custody,Queensland,Problematic drug and/or alcohol use,213,23.9,892,2
+Clients exiting custody,Queensland,At least one of these three,540,60.5,892,3
+Clients exiting custody,Queensland,None of these three,352,39.5,892,4
+Clients exiting custody,South Australia,Family and domestic violence,90,17.1,527,0
+Clients exiting custody,South Australia,Mental health issue,279,52.9,527,1
+Clients exiting custody,South Australia,Problematic drug and/or alcohol use,257,48.8,527,2
+Clients exiting custody,South Australia,At least one of these three,390,74.0,527,3
+Clients exiting custody,South Australia,None of these three,137,26.0,527,4
+Clients exiting custody,Victoria,Family and domestic violence,404,8.9,4530,0
+Clients exiting custody,Victoria,Mental health issue,1662,36.7,4530,1
+Clients exiting custody,Victoria,Problematic drug and/or alcohol use,716,15.8,4530,2
+Clients exiting custody,Victoria,At least one of these three,1902,42.0,4530,3
+Clients exiting custody,Victoria,None of these three,2628,58.0,4530,4
+Clients exiting custody,Western Australia,Family and domestic violence,137,34.9,392,0
+Clients exiting custody,Western Australia,Mental health issue,169,43.1,392,1
+Clients exiting custody,Western Australia,Problematic drug and/or alcohol use,151,38.5,392,2
+Clients exiting custody,Western Australia,At least one of these three,253,64.5,392,3
+Clients exiting custody,Western Australia,None of these three,139,35.5,392,4
+Clients with disability,Australia,Family and domestic violence,1996,28.4,7029,0
+Clients with disability,Australia,Mental health issue,4128,58.7,7029,1
+Clients with disability,Australia,Problematic drug and/or alcohol use,958,13.6,7029,2
+Clients with disability,Australia,At least one of these three,4830,68.7,7029,3
+Clients with disability,Australia,None of these three,2199,31.3,7029,4
+Clients with disability,Australian Capital Territory,Family and domestic violence,40,40.8,98,0
+Clients with disability,Australian Capital Territory,Mental health issue,73,74.5,98,1
+Clients with disability,Australian Capital Territory,Problematic drug and/or alcohol use,12,12.2,98,2
+Clients with disability,Australian Capital Territory,At least one of these three,78,79.6,98,3
+Clients with disability,Australian Capital Territory,None of these three,20,20.4,98,4
+Clients with disability,New South Wales,Family and domestic violence,455,26.9,1690,0
+Clients with disability,New South Wales,Mental health issue,977,57.8,1690,1
+Clients with disability,New South Wales,Problematic drug and/or alcohol use,225,13.3,1690,2
+Clients with disability,New South Wales,At least one of these three,1135,67.2,1690,3
+Clients with disability,New South Wales,None of these three,555,32.8,1690,4
+Clients with disability,Northern Territory,Family and domestic violence,34,23.0,148,0
+Clients with disability,Northern Territory,Mental health issue,60,40.5,148,1
+Clients with disability,Northern Territory,Problematic drug and/or alcohol use,18,12.2,148,2
+Clients with disability,Northern Territory,At least one of these three,86,58.1,148,3
+Clients with disability,Northern Territory,None of these three,62,41.9,148,4
+Clients with disability,Queensland,Family and domestic violence,259,24.2,1070,0
+Clients with disability,Queensland,Mental health issue,610,57.0,1070,1
+Clients with disability,Queensland,Problematic drug and/or alcohol use,148,13.8,1070,2
+Clients with disability,Queensland,At least one of these three,713,66.6,1070,3
+Clients with disability,Queensland,None of these three,357,33.4,1070,4
+Clients with disability,South Australia,Family and domestic violence,139,17.0,817,0
+Clients with disability,South Australia,Mental health issue,454,55.6,817,1
+Clients with disability,South Australia,Problematic drug and/or alcohol use,100,12.2,817,2
+Clients with disability,South Australia,At least one of these three,528,64.6,817,3
+Clients with disability,South Australia,None of these three,289,35.4,817,4
+Clients with disability,Victoria,Family and domestic violence,920,32.9,2800,0
+Clients with disability,Victoria,Mental health issue,1730,61.8,2800,1
+Clients with disability,Victoria,Problematic drug and/or alcohol use,411,14.7,2800,2
+Clients with disability,Victoria,At least one of these three,2005,71.6,2800,3
+Clients with disability,Victoria,None of these three,795,28.4,2800,4
+Clients with disability,Western Australia,Family and domestic violence,180,51.6,349,0
+Clients with disability,Western Australia,Mental health issue,223,63.9,349,1
+Clients with disability,Western Australia,Problematic drug and/or alcohol use,66,18.9,349,2
+Clients with disability,Western Australia,At least one of these three,278,79.7,349,3
+Clients with disability,Western Australia,None of these three,71,20.3,349,4
+Indigenous clients,Australia,Family and domestic violence,25197,37.7,66905,0
+Indigenous clients,Australia,Mental health issue,20915,31.3,66905,1
+Indigenous clients,Australia,Problematic drug and/or alcohol use,8445,12.6,66905,2
+Indigenous clients,Australia,At least one of these three,38219,57.1,66905,3
+Indigenous clients,Australia,None of these three,28686,42.9,66905,4
+Indigenous clients,Australian Capital Territory,Family and domestic violence,352,54.2,650,0
+Indigenous clients,Australian Capital Territory,Mental health issue,407,62.6,650,1
+Indigenous clients,Australian Capital Territory,Problematic drug and/or alcohol use,165,25.4,650,2
+Indigenous clients,Australian Capital Territory,At least one of these three,521,80.2,650,3
+Indigenous clients,Australian Capital Territory,None of these three,129,19.8,650,4
+Indigenous clients,New South Wales,Family and domestic violence,6387,35.4,18027,0
+Indigenous clients,New South Wales,Mental health issue,7522,41.7,18027,1
+Indigenous clients,New South Wales,Problematic drug and/or alcohol use,2351,13.0,18027,2
+Indigenous clients,New South Wales,At least one of these three,10891,60.4,18027,3
+Indigenous clients,New South Wales,None of these three,7136,39.6,18027,4
+Indigenous clients,Northern Territory,Family and domestic violence,3540,47.3,7492,0
+Indigenous clients,Northern Territory,Mental health issue,806,10.8,7492,1
+Indigenous clients,Northern Territory,Problematic drug and/or alcohol use,608,8.1,7492,2
+Indigenous clients,Northern Territory,At least one of these three,4053,54.1,7492,3
+Indigenous clients,Northern Territory,None of these three,3439,45.9,7492,4
+Indigenous clients,Queensland,Family and domestic violence,5048,33.3,15168,0
+Indigenous clients,Queensland,Mental health issue,4332,28.6,15168,1
+Indigenous clients,Queensland,Problematic drug and/or alcohol use,1669,11.0,15168,2
+Indigenous clients,Queensland,At least one of these three,8082,53.3,15168,3
+Indigenous clients,Queensland,None of these three,7086,46.7,15168,4
+Indigenous clients,South Australia,Family and domestic violence,1081,29.6,3647,0
+Indigenous clients,South Australia,Mental health issue,1212,33.2,3647,1
+Indigenous clients,South Australia,Problematic drug and/or alcohol use,431,11.8,3647,2
+Indigenous clients,South Australia,At least one of these three,2043,56.0,3647,3
+Indigenous clients,South Australia,None of these three,1604,44.0,3647,4
+Indigenous clients,Tasmania,Family and domestic violence,320,31.1,1028,0
+Indigenous clients,Tasmania,Mental health issue,525,51.1,1028,1
+Indigenous clients,Tasmania,Problematic drug and/or alcohol use,148,14.4,1028,2
+Indigenous clients,Tasmania,At least one of these three,671,65.3,1028,3
+Indigenous clients,Tasmania,None of these three,357,34.7,1028,4
+Indigenous clients,Victoria,Family and domestic violence,5255,44.4,11824,0
+Indigenous clients,Victoria,Mental health issue,5100,43.1,11824,1
+Indigenous clients,Victoria,Problematic drug and/or alcohol use,1901,16.1,11824,2
+Indigenous clients,Victoria,At least one of these three,7892,66.7,11824,3
+Indigenous clients,Victoria,None of these three,3932,33.3,11824,4
+Indigenous clients,Western Australia,Family and domestic violence,3957,38.5,10274,0
+Indigenous clients,Western Australia,Mental health issue,1776,17.3,10274,1
+Indigenous clients,Western Australia,Problematic drug and/or alcohol use,1514,14.7,10274,2
+Indigenous clients,Western Australia,At least one of these three,5103,49.7,10274,3
+Indigenous clients,Western Australia,None of these three,5171,50.3,10274,4
+Older clients (55 and over),Australia,Family and domestic violence,5542,17.5,31729,0
+Older clients (55 and over),Australia,Mental health issue,9928,31.3,31729,1
+Older clients (55 and over),Australia,Problematic drug and/or alcohol use,1903,6.0,31729,2
+Older clients (55 and over),Australia,At least one of these three,13856,43.7,31729,3
+Older clients (55 and over),Australia,None of these three,17873,56.3,31729,4
+Older clients (55 and over),Australian Capital Territory,Family and domestic violence,76,17.2,442,0
+Older clients (55 and over),Australian Capital Territory,Mental health issue,200,45.2,442,1
+Older clients (55 and over),Australian Capital Territory,Problematic drug and/or alcohol use,35,7.9,442,2
+Older clients (55 and over),Australian Capital Territory,At least one of these three,235,53.2,442,3
+Older clients (55 and over),Australian Capital Territory,None of these three,207,46.8,442,4
+Older clients (55 and over),New South Wales,Family and domestic violence,1186,17.6,6747,0
+Older clients (55 and over),New South Wales,Mental health issue,2650,39.3,6747,1
+Older clients (55 and over),New South Wales,Problematic drug and/or alcohol use,438,6.5,6747,2
+Older clients (55 and over),New South Wales,At least one of these three,3333,49.4,6747,3
+Older clients (55 and over),New South Wales,None of these three,3414,50.6,6747,4
+Older clients (55 and over),Northern Territory,Family and domestic violence,228,21.7,1051,0
+Older clients (55 and over),Northern Territory,Mental health issue,110,10.5,1051,1
+Older clients (55 and over),Northern Territory,Problematic drug and/or alcohol use,81,7.7,1051,2
+Older clients (55 and over),Northern Territory,At least one of these three,328,31.2,1051,3
+Older clients (55 and over),Northern Territory,None of these three,723,68.8,1051,4
+Older clients (55 and over),Queensland,Family and domestic violence,786,13.7,5719,0
+Older clients (55 and over),Queensland,Mental health issue,1789,31.3,5719,1
+Older clients (55 and over),Queensland,Problematic drug and/or alcohol use,376,6.6,5719,2
+Older clients (55 and over),Queensland,At least one of these three,2392,41.8,5719,3
+Older clients (55 and over),Queensland,None of these three,3327,58.2,5719,4
+Older clients (55 and over),South Australia,Family and domestic violence,252,15.3,1643,0
+Older clients (55 and over),South Australia,Mental health issue,565,34.4,1643,1
+Older clients (55 and over),South Australia,Problematic drug and/or alcohol use,113,6.9,1643,2
+Older clients (55 and over),South Australia,At least one of these three,766,46.6,1643,3
+Older clients (55 and over),South Australia,None of these three,877,53.4,1643,4
+Older clients (55 and over),Tasmania,Family and domestic violence,84,8.4,995,0
+Older clients (55 and over),Tasmania,Mental health issue,343,34.5,995,1
+Older clients (55 and over),Tasmania,Problematic drug and/or alcohol use,59,5.9,995,2
+Older clients (55 and over),Tasmania,At least one of these three,397,39.9,995,3
+Older clients (55 and over),Tasmania,None of these three,598,60.1,995,4
+Older clients (55 and over),Victoria,Family and domestic violence,2404,19.3,12486,0
+Older clients (55 and over),Victoria,Mental health issue,3840,30.8,12486,1
+Older clients (55 and over),Victoria,Problematic drug and/or alcohol use,570,4.6,12486,2
+Older clients (55 and over),Victoria,At least one of these three,5488,44.0,12486,3
+Older clients (55 and over),Victoria,None of these three,6998,56.0,12486,4
+Older clients (55 and over),Western Australia,Family and domestic violence,591,20.5,2882,0
+Older clients (55 and over),Western Australia,Mental health issue,574,19.9,2882,1
+Older clients (55 and over),Western Australia,Problematic drug and/or alcohol use,276,9.6,2882,2
+Older clients (55 and over),Western Australia,At least one of these three,1088,37.8,2882,3
+Older clients (55 and over),Western Australia,None of these three,1794,62.2,2882,4
+Young people (12-24) receiving support alone,Australia,Family and domestic violence,14394,35.5,40537,0
+Young people (12-24) receiving support alone,Australia,Mental health issue,18617,45.9,40537,1
+Young people (12-24) receiving support alone,Australia,Problematic drug and/or alcohol use,5017,12.4,40537,2
+Young people (12-24) receiving support alone,Australia,At least one of these three,25403,62.7,40537,3
+Young people (12-24) receiving support alone,Australia,None of these three,15134,37.3,40537,4
+Young people (12-24) receiving support alone,Australian Capital Territory,Family and domestic violence,327,47.9,683,0
+Young people (12-24) receiving support alone,Australian Capital Territory,Mental health issue,451,66.0,683,1
+Young people (12-24) receiving support alone,Australian Capital Territory,Problematic drug and/or alcohol use,110,16.1,683,2
+Young people (12-24) receiving support alone,Australian Capital Territory,At least one of these three,531,77.7,683,3
+Young people (12-24) receiving support alone,Australian Capital Territory,None of these three,152,22.3,683,4
+Young people (12-24) receiving support alone,New South Wales,Family and domestic violence,4456,32.0,13919,0
+Young people (12-24) receiving support alone,New South Wales,Mental health issue,6989,50.2,13919,1
+Young people (12-24) receiving support alone,New South Wales,Problematic drug and/or alcohol use,1812,13.0,13919,2
+Young people (12-24) receiving support alone,New South Wales,At least one of these three,8631,62.0,13919,3
+Young people (12-24) receiving support alone,New South Wales,None of these three,5288,38.0,13919,4
+Young people (12-24) receiving support alone,Northern Territory,Family and domestic violence,600,47.9,1252,0
+Young people (12-24) receiving support alone,Northern Territory,Mental health issue,208,16.6,1252,1
+Young people (12-24) receiving support alone,Northern Territory,Problematic drug and/or alcohol use,96,7.7,1252,2
+Young people (12-24) receiving support alone,Northern Territory,At least one of these three,708,56.5,1252,3
+Young people (12-24) receiving support alone,Northern Territory,None of these three,544,43.5,1252,4
+Young people (12-24) receiving support alone,Queensland,Family and domestic violence,2235,32.8,6815,0
+Young people (12-24) receiving support alone,Queensland,Mental health issue,2702,39.6,6815,1
+Young people (12-24) receiving support alone,Queensland,Problematic drug and/or alcohol use,713,10.5,6815,2
+Young people (12-24) receiving support alone,Queensland,At least one of these three,3929,57.7,6815,3
+Young people (12-24) receiving support alone,Queensland,None of these three,2886,42.3,6815,4
+Young people (12-24) receiving support alone,South Australia,Family and domestic violence,693,25.6,2710,0
+Young people (12-24) receiving support alone,South Australia,Mental health issue,1191,43.9,2710,1
+Young people (12-24) receiving support alone,South Australia,Problematic drug and/or alcohol use,214,7.9,2710,2
+Young people (12-24) receiving support alone,South Australia,At least one of these three,1631,60.2,2710,3
+Young people (12-24) receiving support alone,South Australia,None of these three,1079,39.8,2710,4
+Young people (12-24) receiving support alone,Tasmania,Family and domestic violence,330,23.4,1408,0
+Young people (12-24) receiving support alone,Tasmania,Mental health issue,771,54.8,1408,1
+Young people (12-24) receiving support alone,Tasmania,Problematic drug and/or alcohol use,184,13.1,1408,2
+Young people (12-24) receiving support alone,Tasmania,At least one of these three,908,64.5,1408,3
+Young people (12-24) receiving support alone,Tasmania,None of these three,500,35.5,1408,4
+Young people (12-24) receiving support alone,Victoria,Family and domestic violence,4742,41.7,11359,0
+Young people (12-24) receiving support alone,Victoria,Mental health issue,5437,47.9,11359,1
+Young people (12-24) receiving support alone,Victoria,Problematic drug and/or alcohol use,1489,13.1,11359,2
+Young people (12-24) receiving support alone,Victoria,At least one of these three,7500,66.0,11359,3
+Young people (12-24) receiving support alone,Victoria,None of these three,3859,34.0,11359,4
+Young people (12-24) receiving support alone,Western Australia,Family and domestic violence,1296,45.4,2856,0
+Young people (12-24) receiving support alone,Western Australia,Mental health issue,1200,42.0,2856,1
+Young people (12-24) receiving support alone,Western Australia,Problematic drug and/or alcohol use,532,18.6,2856,2
+Young people (12-24) receiving support alone,Western Australia,At least one of these three,1976,69.2,2856,3
+Young people (12-24) receiving support alone,Western Australia,None of these three,880,30.8,2856,4

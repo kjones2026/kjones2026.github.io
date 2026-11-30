@@ -24,6 +24,7 @@ a:hover { color: var(--ink); }
 a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 
 code {
+  overflow-wrap: anywhere;   /* long web addresses wrap instead of pushing the page wider than the screen */
   background: #E4EAF2;
   padding: 0.1em 0.35em;
   border-radius: 3px;
@@ -188,7 +189,15 @@ main > section:not(.hero) {
   gap: 24px;
 }
 
-.chart-row.stacked { flex-direction: column; }
+.chart-row.stacked {
+  flex-direction: column;
+  flex-wrap: nowrap;      /* one column, never wrapped */
+  align-items: stretch;   /* every item is exactly as wide as the page, so charts and text cannot spill past the screen */
+}
+.chart-row.stacked .chart-item { min-width: 0; }
+
+/* stop phone browsers from enlarging text, which can make text spill over the item below */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 .chart-row figure {
   margin: 0;

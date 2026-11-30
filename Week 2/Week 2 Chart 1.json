@@ -3,7 +3,7 @@
   "title": {
     "text": "Renewable Energy in Australia",
     "anchor": "start",
-    "subtitle": "Source: International Energy Agency via ECO API"
+    "subtitle": "Source: International Energy Agency via ECO API",
     "subtitleFontSize": "12",
     "color": "#000000",
     "subtitleColor": "#000000"

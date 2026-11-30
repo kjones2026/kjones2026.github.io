@@ -1,0 +1,230 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar"
+      },
+      "encoding": {
+        "color": {
+          "field": "measure",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Family and domestic violence",
+              "Mental health issue",
+              "Problematic drug and/or alcohol use",
+              "At least one of these three",
+              "None of these three"
+            ],
+            "range": [
+              "#c8102e",
+              "#6b6b6b",
+              "#9a9a9a",
+              "#333333",
+              "#d0d0d0"
+            ]
+          },
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "measure",
+            "title": "Vulnerability",
+            "type": "nominal"
+          },
+          {
+            "field": "share",
+            "format": ".1f",
+            "title": "Share of clients (%)",
+            "type": "quantitative"
+          },
+          {
+            "field": "clients",
+            "format": ",",
+            "title": "Clients",
+            "type": "quantitative"
+          },
+          {
+            "field": "base",
+            "format": ",",
+            "title": "All clients in this group",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "axis": {
+            "tickCount": 5
+          },
+          "field": "share",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "title": "Percentage of clients",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "measure",
+          "sort": [
+            "Family and domestic violence",
+            "Mental health issue",
+            "Problematic drug and/or alcohol use",
+            "At least one of these three",
+            "None of these three"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.area == areaPick && datum.client_group == groupPick"
+        },
+        {
+          "calculate": "format(datum.share, '.0f') + '%'",
+          "as": "label"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "fontSize": 12
+      },
+      "encoding": {
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "measure",
+          "sort": [
+            "Family and domestic violence",
+            "Mental health issue",
+            "Problematic drug and/or alcohol use",
+            "At least one of these three",
+            "None of these three"
+          ],
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.area == areaPick && datum.client_group == groupPick"
+        },
+        {
+          "calculate": "format(datum.share, '.0f') + '%'",
+          "as": "label"
+        }
+      ]
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "area": "Tasmania",
+            "client_group": "Clients exiting custody",
+            "note": "Not published by the AIHW for this selection"
+          },
+          {
+            "area": "Tasmania",
+            "client_group": "Clients with disability",
+            "note": "Not published by the AIHW for this selection"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "color": "#555555",
+        "fontSize": 14,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "note",
+          "type": "nominal"
+        },
+        "x": {
+          "value": 230
+        },
+        "y": {
+          "value": 110
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.area == areaPick && datum.client_group == groupPick"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/shs_vulnerabilities_2024_25.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+  "height": 240,
+  "params": [
+    {
+      "name": "areaPick",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Australia",
+          "Australian Capital Territory",
+          "New South Wales",
+          "Northern Territory",
+          "Queensland",
+          "South Australia",
+          "Tasmania",
+          "Victoria",
+          "Western Australia"
+        ],
+        "name": "Area "
+      },
+      "value": "Australia"
+    },
+    {
+      "name": "groupPick",
+      "bind": {
+        "input": "select",
+        "options": [
+          "All clients",
+          "Clients exiting custody",
+          "Clients with disability",
+          "Indigenous clients",
+          "Older clients (55 and over)",
+          "Young people (12-24) receiving support alone"
+        ],
+        "name": "Clients "
+      },
+      "value": "All clients"
+    }
+  ],
+  "title": {
+    "text": {
+      "expr": "'Vulnerabilities of homelessness service clients, 2024-25: ' + areaPick + ', ' + groupPick"
+    },
+    "subtitle": [
+      "Clients aged 10 and over. A client can have more than one, so the first three bars overlap.",
+      "Source: AIHW, Specialist homelessness services annual report 2024-25 (table CLIENTS.47)"
+    ]
+  },
+  "width": 460,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+}
