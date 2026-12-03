@@ -137,8 +137,8 @@
       { id: "Figure3", file: "Project/project_chart3_homelessfdv_map.json" },
       { id: "Figure4", file: "Project/project_chart4_main_reasons.json" },
       { id: "Figure5", file: "Project/project_chart5_vulnerabilities.json" },
-      { id: "Figure6", file: "Project/project_chart7_housing_need_met.json" },
-      { id: "Figure7", file: "Project/project_chart8_supply_and_demand.json" }
+      { id: "Figure6", file: "Project/project_chart6_housing_need_met.json" },
+      { id: "Figure7", file: "Project/project_chart7_supply_and_demand.json" }
     ];
 
     charts.forEach(function (chart) {
@@ -149,7 +149,7 @@
         });
     });
 
-    // Word counter: add ?words to the page address (project.html?words) to see it. It counts the text in the sections you write.
+    // Word counter for marking purposes
     if (new URLSearchParams(window.location.search).has("words")) {
       var total = 0;
       document.querySelectorAll(".count").forEach(function (element) {
