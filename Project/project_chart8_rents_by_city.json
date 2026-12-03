@@ -1,0 +1,340 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    }
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/rents_by_city.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+  "facet": {
+    "field": "city",
+    "header": {
+      "labelAnchor": "start",
+      "labelFontSize": 13,
+      "labelFontWeight": "bold"
+    },
+    "sort": [
+      "Adelaide",
+      "Brisbane",
+      "Canberra",
+      "Darwin",
+      "Hobart",
+      "Melbourne",
+      "Perth",
+      "Sydney"
+    ],
+    "title": null,
+    "type": "nominal"
+  },
+  "spec": {
+    "layer": [
+      {
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "color": {
+            "field": "series",
+            "legend": {
+              "labelFontSize": 12,
+              "orient": "top",
+              "symbolStrokeWidth": 3,
+              "title": null
+            },
+            "scale": {
+              "domain": [
+                "National average",
+                "This city"
+              ],
+              "range": [
+                "#9a9a9a",
+                "#1f4e79"
+              ]
+            },
+            "type": "nominal"
+          },
+          "strokeDash": {
+            "field": "series",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "National average",
+                "This city"
+              ],
+              "range": [
+                [
+                  5,
+                  3
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "type": "nominal"
+          },
+          "x": {
+            "axis": {
+              "format": "%Y",
+              "tickCount": 3,
+              "grid": false
+            },
+            "field": "date",
+            "title": null,
+            "type": "temporal"
+          },
+          "y": {
+            "field": "national_index",
+            "type": "quantitative"
+          }
+        },
+        "transform": [
+          {
+            "calculate": "'National average'",
+            "as": "series"
+          }
+        ]
+      },
+      {
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "color": {
+            "field": "series",
+            "legend": {
+              "labelFontSize": 12,
+              "orient": "top",
+              "symbolStrokeWidth": 3,
+              "title": null
+            },
+            "scale": {
+              "domain": [
+                "National average",
+                "This city"
+              ],
+              "range": [
+                "#9a9a9a",
+                "#1f4e79"
+              ]
+            },
+            "type": "nominal"
+          },
+          "strokeDash": {
+            "field": "series",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "National average",
+                "This city"
+              ],
+              "range": [
+                [
+                  5,
+                  3
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "type": "nominal"
+          },
+          "tooltip": [
+            {
+              "field": "city",
+              "title": "City",
+              "type": "nominal"
+            },
+            {
+              "field": "date",
+              "format": "%b %Y",
+              "title": "Month",
+              "type": "temporal"
+            },
+            {
+              "field": "index",
+              "format": ".1f",
+              "title": "City index (first month = 100)",
+              "type": "quantitative"
+            },
+            {
+              "field": "national_index",
+              "format": ".1f",
+              "title": "National average index",
+              "type": "quantitative"
+            }
+          ],
+          "x": {
+            "axis": {
+              "format": "%Y",
+              "tickCount": 3,
+              "grid": false
+            },
+            "field": "date",
+            "title": null,
+            "type": "temporal"
+          },
+          "y": {
+            "field": "index",
+            "scale": {
+              "zero": false
+            },
+            "title": "First month = 100",
+            "type": "quantitative"
+          }
+        },
+        "transform": [
+          {
+            "calculate": "'This city'",
+            "as": "series"
+          }
+        ]
+      },
+      {
+        "mark": {
+          "type": "point",
+          "color": "#c8102e",
+          "filled": true,
+          "size": 50
+        },
+        "encoding": {
+          "x": {
+            "axis": {
+              "format": "%Y",
+              "tickCount": 3,
+              "grid": false
+            },
+            "field": "date",
+            "title": null,
+            "type": "temporal"
+          },
+          "y": {
+            "field": "index",
+            "scale": {
+              "zero": false
+            },
+            "title": "First month = 100",
+            "type": "quantitative"
+          }
+        },
+        "transform": [
+          {
+            "filter": "datum.end_label != ''"
+          }
+        ]
+      },
+      {
+        "mark": {
+          "type": "text",
+          "align": "right",
+          "color": "#c8102e",
+          "dy": -9,
+          "fontSize": 12,
+          "fontWeight": "bold"
+        },
+        "encoding": {
+          "text": {
+            "field": "index",
+            "format": ".0f",
+            "type": "quantitative"
+          },
+          "x": {
+            "axis": {
+              "format": "%Y",
+              "tickCount": 3,
+              "grid": false
+            },
+            "field": "date",
+            "title": null,
+            "type": "temporal"
+          },
+          "y": {
+            "field": "index",
+            "scale": {
+              "zero": false
+            },
+            "title": "First month = 100",
+            "type": "quantitative"
+          }
+        },
+        "transform": [
+          {
+            "filter": "datum.end_label != ''"
+          },
+          {
+            "filter": "datum.index >= datum.national_index"
+          }
+        ]
+      },
+      {
+        "mark": {
+          "type": "text",
+          "align": "right",
+          "color": "#c8102e",
+          "dy": 14,
+          "fontSize": 12,
+          "fontWeight": "bold"
+        },
+        "encoding": {
+          "text": {
+            "field": "index",
+            "format": ".0f",
+            "type": "quantitative"
+          },
+          "x": {
+            "axis": {
+              "format": "%Y",
+              "tickCount": 3,
+              "grid": false
+            },
+            "field": "date",
+            "title": null,
+            "type": "temporal"
+          },
+          "y": {
+            "field": "index",
+            "scale": {
+              "zero": false
+            },
+            "title": "First month = 100",
+            "type": "quantitative"
+          }
+        },
+        "transform": [
+          {
+            "filter": "datum.end_label != ''"
+          },
+          {
+            "filter": "datum.index < datum.national_index"
+          }
+        ]
+      }
+    ],
+    "height": 120,
+    "width": 150
+  },
+  "columns": 4,
+  "title": {
+    "text": "Rents in each capital city against the national average",
+    "subtitle": [
+      "Both lines are relative to their own first month (= 100). The red number is the city's latest value.",
+      "Source: ABS Consumer Price Index, Australia (Data API, dataflow CPI), rents. Measured net of Commonwealth Rent Assistance."
+    ]
+  },
+  "transform": [
+    {
+      "filter": "datum.city != 'Australia'"
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json"
+}
