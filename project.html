@@ -149,7 +149,7 @@
         });
     });
 
-    // Word counter for marking purposes
+    // Word counter: add ?words to the page address (project.html?words) to see it. It counts the text in the sections you write.
     if (new URLSearchParams(window.location.search).has("words")) {
       var total = 0;
       document.querySelectorAll(".count").forEach(function (element) {
