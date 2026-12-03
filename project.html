@@ -106,6 +106,13 @@
           <p class="count placeholder">[Optional: a sentence on this chart.]</p>
         </div>
 
+        <div class="chart-item">
+          <h3>Chart 8</h3>
+          <figure id="Figure8" aria-label="Chart 8"></figure>
+          <p id="rents-note" class="small"></p>
+          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
+        </div>
+
       </div>
     </section>
 
@@ -130,15 +137,15 @@
   </main>
 
   <script>
-    // One list of charts, embedded by one loop (the files are in the Project folder of the repository)
+    // Charts 1 to 7: one list of charts, embedded by one loop (the files are in the Project folder of the repository)
     const charts = [
       { id: "Figure1", file: "Project/project_chart1_shs_clients.json" },
       { id: "Figure2", file: "Project/project_chart2_census_groups.json" },
-      { id: "Figure3", file: "Project/project_chart3_homelessfdv_map.json" },
+      { id: "Figure3", file: "Project/project_chart3_homeless_map.json" },
       { id: "Figure4", file: "Project/project_chart4_main_reasons.json" },
       { id: "Figure5", file: "Project/project_chart5_vulnerabilities.json" },
-      { id: "Figure6", file: "Project/project_chart6_housing_need_met.json" },
-      { id: "Figure7", file: "Project/project_chart7_supply_and_demand.json" }
+      { id: "Figure6", file: "Project/project_chart6_supply_and_demand.json" },
+      { id: "Figure7", file: "Project/project_chart7_housing_need_met.json" }
     ];
 
     charts.forEach(function (chart) {
@@ -148,6 +155,88 @@
           document.getElementById(chart.id).textContent = "This chart could not be loaded: " + chart.file;
         });
     });
+
+    // ---------- Chart 8: rents by capital city, pulled live from the ABS Data API ----------
+    // A loop sends one API request per city, the browser tidies the answers, and the same chart specification then draws them.
+    // If the API cannot be reached, the chart falls back to the saved CSV in the repository (Project/rents_by_city.csv).
+    const ABS_URL = "https://data.api.abs.gov.au/rest/data/ABS,CPI,2.0.0/";
+    const CITY_CODES = { "50": "Australia", "1": "Sydney", "2": "Melbourne", "3": "Brisbane", "4": "Adelaide",
+                         "5": "Perth", "6": "Hobart", "7": "Darwin", "8": "Canberra" };   // from the ABS CL_CPI_REGION codelist
+    const RENT_CODES = ["115522", "30014"];   // both are called 'Rents' in the ABS CL_CPI_INDEX codelist; the first one with data is used
+
+    // Series key order: MEASURE . INDEX . TSEST . REGION . FREQ  (1 = index number, 10 = original, M = monthly)
+    async function fetchCity(region) {
+      for (const rentCode of RENT_CODES) {
+        const url = ABS_URL + "1." + rentCode + ".10." + region + ".M?startPeriod=2022-01";
+        const response = await fetch(url, { headers: { Accept: "application/vnd.sdmx.data+csv" } });
+        if (response.ok) return await response.text();
+      }
+      throw new Error("No ABS rents data for region " + region);
+    }
+
+    function parseCsv(text) {                       // the ABS CSV has no quoted commas in the columns we use
+      const lines = text.trim().split(/\r?\n/);
+      const header = lines[0].split(",");
+      const timeCol = header.indexOf("TIME_PERIOD");
+      const valueCol = header.indexOf("OBS_VALUE");
+      return lines.slice(1).map(function (line) {
+        const cells = line.split(",");
+        return { date: cells[timeCol] + "-01", value: parseFloat(cells[valueCol]) };
+      }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    }
+
+    async function loadRents() {
+      const regions = Object.keys(CITY_CODES);
+      const texts = await Promise.all(regions.map(fetchCity));          // the loop: one request per place, run together
+      const series = {};
+      regions.forEach(function (region, i) { series[CITY_CODES[region]] = parseCsv(texts[i]); });
+
+      // every series is rebased to its own first month = 100, so places can share one axis
+      const indexed = {};
+      Object.keys(series).forEach(function (city) {
+        const first = series[city][0].value;
+        indexed[city] = series[city].map(function (p) {
+          return { date: p.date, cpi_rents: p.value, index: Math.round(p.value / first * 1000) / 10 };
+        });
+      });
+      const nationalByDate = {};
+      indexed["Australia"].forEach(function (p) { nationalByDate[p.date] = p.index; });
+
+      const rows = [];
+      Object.keys(indexed).filter(function (c) { return c !== "Australia"; }).forEach(function (city) {
+        const points = indexed[city];
+        points.forEach(function (p, i) {
+          rows.push({ city: city, date: p.date, cpi_rents: p.cpi_rents, index: p.index,
+                      national_index: nationalByDate[p.date],
+                      end_label: i === points.length - 1 ? city : "" });
+        });
+      });
+      return rows;
+    }
+
+    function swapData(node, rows) {                 // put the live rows into every data block of the chart specification
+      if (Array.isArray(node)) { node.forEach(function (n) { swapData(n, rows); }); }
+      else if (node && typeof node === "object") {
+        if (node.data && typeof node.data === "object" && node.data.url) node.data = { values: rows };
+        Object.keys(node).forEach(function (k) { swapData(node[k], rows); });
+      }
+    }
+
+    async function drawRents() {
+      const note = document.getElementById("rents-note");
+      const spec = await (await fetch("Project/project_chart8_rents_by_city.json")).json();
+      try {
+        const rows = await loadRents();
+        swapData(spec, rows);
+        const latest = rows.map(function (r) { return r.date; }).sort().pop().slice(0, 7);
+        note.textContent = "Live from the ABS Data API when this page loaded. Latest month: " + latest + ".";
+      } catch (error) {
+        console.error("ABS API not reachable, using the saved CSV instead", error);
+        note.textContent = "The ABS API could not be reached, so this chart shows the saved copy of the data.";
+      }
+      vegaEmbed("#Figure8", spec, { actions: { export: true, source: false, compiled: false, editor: false } });
+    }
+    drawRents();
 
     // Word counter: add ?words to the page address (project.html?words) to see it. It counts the text in the sections you write.
     if (new URLSearchParams(window.location.search).has("words")) {
