@@ -8,7 +8,7 @@
   "layer": [
     {
       "data": {
-        "name": "data-0edc319c80cb193131459a4f6888046f"
+        "name": "data-9d78020f76d997398dca41cfa4b6d9e0"
       },
       "mark": {
         "type": "rule",
@@ -19,34 +19,15 @@
         ]
       },
       "encoding": {
-        "x": {
-          "field": "x1",
-          "scale": {
-            "domain": [
-              2012,
-              2033
-            ]
-          },
-          "type": "quantitative"
-        },
-        "x2": {
-          "field": "x2"
-        },
         "y": {
           "field": "y",
-          "scale": {
-            "domain": [
-              80,
-              145
-            ]
-          },
           "type": "quantitative"
         }
       }
     },
     {
       "data": {
-        "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/housing_homelessness_fdv_index.csv",
+        "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/homelessness_supply_demand_index.csv",
         "format": {
           "type": "csv"
         }
@@ -61,16 +42,14 @@
           "legend": null,
           "scale": {
             "domain": [
-              "Social housing, % of all households",
-              "People using homelessness services, per 10,000",
-              "People using them who experienced FDV, per 10,000",
-              "People using them who experienced FDV, excluding Victoria"
+              "Social housing share of households",
+              "Homeless people per 10,000 (Census)",
+              "FDV clients per 10,000 (services)"
             ],
             "range": [
               "#1f4e79",
               "#6b6b6b",
-              "#c8102e",
-              "#9a9a9a"
+              "#c8102e"
             ]
           },
           "type": "nominal"
@@ -80,10 +59,9 @@
           "legend": null,
           "scale": {
             "domain": [
-              "Social housing, % of all households",
-              "People using homelessness services, per 10,000",
-              "People using them who experienced FDV, per 10,000",
-              "People using them who experienced FDV, excluding Victoria"
+              "Social housing share of households",
+              "Homeless people per 10,000 (Census)",
+              "FDV clients per 10,000 (services)"
             ],
             "range": [
               [
@@ -91,16 +69,12 @@
                 0
               ],
               [
-                1,
-                0
-              ],
-              [
-                1,
-                0
-              ],
-              [
                 6,
                 4
+              ],
+              [
+                1,
+                0
               ]
             ]
           },
@@ -121,7 +95,7 @@
           {
             "field": "index",
             "format": ".0f",
-            "title": "Index (2012 = 100)",
+            "title": "Index (base year = 100)",
             "type": "quantitative"
           },
           {
@@ -140,6 +114,12 @@
           "axis": {
             "format": "d",
             "values": [
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
               2012,
               2013,
               2014,
@@ -160,8 +140,8 @@
           "field": "year",
           "scale": {
             "domain": [
-              2012,
-              2033
+              2006,
+              2034
             ]
           },
           "title": null,
@@ -170,15 +150,17 @@
         "y": {
           "field": "index",
           "scale": {
-            "domain": [
-              80,
-              145
-            ]
+            "zero": false
           },
-          "title": "Index: 2012 = 100",
+          "title": "Index: base year = 100",
           "type": "quantitative"
         }
-      }
+      },
+      "transform": [
+        {
+          "filter": "datum.base_year == basePick"
+        }
+      ]
     },
     {
       "layer": [
@@ -187,7 +169,7 @@
             "type": "text",
             "align": "left",
             "dx": 8,
-            "dy": 0,
+            "dy": -8,
             "fontSize": 11,
             "fontWeight": "bold"
           },
@@ -197,16 +179,14 @@
               "legend": null,
               "scale": {
                 "domain": [
-                  "Social housing, % of all households",
-                  "People using homelessness services, per 10,000",
-                  "People using them who experienced FDV, per 10,000",
-                  "People using them who experienced FDV, excluding Victoria"
+                  "Social housing share of households",
+                  "Homeless people per 10,000 (Census)",
+                  "FDV clients per 10,000 (services)"
                 ],
                 "range": [
                   "#1f4e79",
                   "#6b6b6b",
-                  "#c8102e",
-                  "#9a9a9a"
+                  "#c8102e"
                 ]
               },
               "type": "nominal"
@@ -219,6 +199,12 @@
               "axis": {
                 "format": "d",
                 "values": [
+                  2006,
+                  2007,
+                  2008,
+                  2009,
+                  2010,
+                  2011,
                   2012,
                   2013,
                   2014,
@@ -239,8 +225,8 @@
               "field": "year",
               "scale": {
                 "domain": [
-                  2012,
-                  2033
+                  2006,
+                  2034
                 ]
               },
               "title": null,
@@ -248,19 +234,15 @@
             },
             "y": {
               "field": "index",
-              "scale": {
-                "domain": [
-                  80,
-                  145
-                ]
-              },
-              "title": "Index: 2012 = 100",
               "type": "quantitative"
             }
           },
           "transform": [
             {
-              "filter": "datum.end_label == 'Social housing, % of all households'"
+              "filter": "datum.base_year == basePick"
+            },
+            {
+              "filter": "datum.end_label == 'Social housing share of households'"
             }
           ]
         },
@@ -279,16 +261,14 @@
               "legend": null,
               "scale": {
                 "domain": [
-                  "Social housing, % of all households",
-                  "People using homelessness services, per 10,000",
-                  "People using them who experienced FDV, per 10,000",
-                  "People using them who experienced FDV, excluding Victoria"
+                  "Social housing share of households",
+                  "Homeless people per 10,000 (Census)",
+                  "FDV clients per 10,000 (services)"
                 ],
                 "range": [
                   "#1f4e79",
                   "#6b6b6b",
-                  "#c8102e",
-                  "#9a9a9a"
+                  "#c8102e"
                 ]
               },
               "type": "nominal"
@@ -301,6 +281,12 @@
               "axis": {
                 "format": "d",
                 "values": [
+                  2006,
+                  2007,
+                  2008,
+                  2009,
+                  2010,
+                  2011,
                   2012,
                   2013,
                   2014,
@@ -321,8 +307,8 @@
               "field": "year",
               "scale": {
                 "domain": [
-                  2012,
-                  2033
+                  2006,
+                  2034
                 ]
               },
               "title": null,
@@ -330,19 +316,15 @@
             },
             "y": {
               "field": "index",
-              "scale": {
-                "domain": [
-                  80,
-                  145
-                ]
-              },
-              "title": "Index: 2012 = 100",
               "type": "quantitative"
             }
           },
           "transform": [
             {
-              "filter": "datum.end_label == 'People using homelessness services, per 10,000'"
+              "filter": "datum.base_year == basePick"
+            },
+            {
+              "filter": "datum.end_label == 'Homeless people per 10,000 (Census)'"
             }
           ]
         },
@@ -351,7 +333,7 @@
             "type": "text",
             "align": "left",
             "dx": 8,
-            "dy": -9,
+            "dy": 8,
             "fontSize": 11,
             "fontWeight": "bold"
           },
@@ -361,16 +343,14 @@
               "legend": null,
               "scale": {
                 "domain": [
-                  "Social housing, % of all households",
-                  "People using homelessness services, per 10,000",
-                  "People using them who experienced FDV, per 10,000",
-                  "People using them who experienced FDV, excluding Victoria"
+                  "Social housing share of households",
+                  "Homeless people per 10,000 (Census)",
+                  "FDV clients per 10,000 (services)"
                 ],
                 "range": [
                   "#1f4e79",
                   "#6b6b6b",
-                  "#c8102e",
-                  "#9a9a9a"
+                  "#c8102e"
                 ]
               },
               "type": "nominal"
@@ -383,6 +363,12 @@
               "axis": {
                 "format": "d",
                 "values": [
+                  2006,
+                  2007,
+                  2008,
+                  2009,
+                  2010,
+                  2011,
                   2012,
                   2013,
                   2014,
@@ -403,8 +389,8 @@
               "field": "year",
               "scale": {
                 "domain": [
-                  2012,
-                  2033
+                  2006,
+                  2034
                 ]
               },
               "title": null,
@@ -412,107 +398,21 @@
             },
             "y": {
               "field": "index",
-              "scale": {
-                "domain": [
-                  80,
-                  145
-                ]
-              },
-              "title": "Index: 2012 = 100",
               "type": "quantitative"
             }
           },
           "transform": [
             {
-              "filter": "datum.end_label == 'People using them who experienced FDV, per 10,000'"
-            }
-          ]
-        },
-        {
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "dx": 8,
-            "dy": 9,
-            "fontSize": 11,
-            "fontWeight": "bold"
-          },
-          "encoding": {
-            "color": {
-              "field": "series",
-              "legend": null,
-              "scale": {
-                "domain": [
-                  "Social housing, % of all households",
-                  "People using homelessness services, per 10,000",
-                  "People using them who experienced FDV, per 10,000",
-                  "People using them who experienced FDV, excluding Victoria"
-                ],
-                "range": [
-                  "#1f4e79",
-                  "#6b6b6b",
-                  "#c8102e",
-                  "#9a9a9a"
-                ]
-              },
-              "type": "nominal"
+              "filter": "datum.base_year == basePick"
             },
-            "text": {
-              "field": "end_label",
-              "type": "nominal"
-            },
-            "x": {
-              "axis": {
-                "format": "d",
-                "values": [
-                  2012,
-                  2013,
-                  2014,
-                  2015,
-                  2016,
-                  2017,
-                  2018,
-                  2019,
-                  2020,
-                  2021,
-                  2022,
-                  2023,
-                  2024,
-                  2025
-                ],
-                "grid": false
-              },
-              "field": "year",
-              "scale": {
-                "domain": [
-                  2012,
-                  2033
-                ]
-              },
-              "title": null,
-              "type": "quantitative"
-            },
-            "y": {
-              "field": "index",
-              "scale": {
-                "domain": [
-                  80,
-                  145
-                ]
-              },
-              "title": "Index: 2012 = 100",
-              "type": "quantitative"
-            }
-          },
-          "transform": [
             {
-              "filter": "datum.end_label == 'People using them who experienced FDV, excluding Victoria'"
+              "filter": "datum.end_label == 'FDV clients per 10,000 (services)'"
             }
           ]
         }
       ],
       "data": {
-        "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/housing_homelessness_fdv_index.csv",
+        "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/homelessness_supply_demand_index.csv",
         "format": {
           "type": "csv"
         }
@@ -520,22 +420,36 @@
     }
   ],
   "height": 330,
+  "params": [
+    {
+      "name": "basePick",
+      "bind": {
+        "input": "select",
+        "options": [
+          2011,
+          2016,
+          2021
+        ],
+        "name": "Index base year "
+      },
+      "value": 2011
+    }
+  ],
   "title": {
-    "text": "Social housing has fallen relative to households; demand for help has not",
+    "text": {
+      "expr": "'Social housing, homelessness and family violence, each indexed to ' + basePick + ' = 100'"
+    },
     "subtitle": [
-      "Each line is shown relative to its own 2012 value (= 100). Financial years are matched to 30 June of the year they end.",
-      "Dashed grey: the same FDV measure without Victoria, whose recording changed after 2017-18. Other states also have data changes.",
-      "Source: AIHW, Specialist homelessness services historical tables; AIHW, Housing assistance in Australia 2026 (SOCIALSHARE.1)"
+      "Each line is shown relative to its own value in the base year. Census 2021 is not directly comparable with earlier counts.",
+      "Sources: ABS Census 2006-2021; AIHW Specialist Homelessness Services; AIHW Housing assistance in Australia 2026"
     ]
   },
   "width": 560,
-  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
   "datasets": {
-    "data-0edc319c80cb193131459a4f6888046f": [
+    "data-9d78020f76d997398dca41cfa4b6d9e0": [
       {
-        "y": 100,
-        "x1": 2012,
-        "x2": 2025
+        "y": 100
       }
     ]
   }
