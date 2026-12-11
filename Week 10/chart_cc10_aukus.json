@@ -1,0 +1,38 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 400,
+  "title": {
+    "text": "Military spending since AUKUS",
+    "subtitle": "Share of GDP, indexed so 2021 = 100. Dashed line: AUKUS announced (Sept 2021). Source: SIPRI via Our World in Data"
+  },
+  "data": {"url": "military_spending.csv"},
+  "transform": [
+    {"filter": "indexof(['Australia','United Kingdom','United States'], datum.entity) >= 0 && datum.year >= 2000"},
+    {"calculate": "datum.year === 2021 ? datum.share_gdp : null", "as": "base_value"},
+    {"joinaggregate": [{"op": "max", "field": "base_value", "as": "base"}], "groupby": ["entity"]},
+    {"calculate": "datum.share_gdp / datum.base * 100", "as": "index"}
+  ],
+  "layer": [
+    {
+      "mark": {"type": "line", "strokeWidth": 3, "point": true},
+      "encoding": {
+        "x": {"field": "year", "type": "quantitative", "axis": {"format": "d", "title": null}},
+        "y": {"field": "index", "type": "quantitative",
+              "scale": {"zero": false}, "title": "Index (2021 = 100)"},
+        "color": {"field": "entity", "type": "nominal", "title": null},
+        "tooltip": [
+          {"field": "entity", "title": "Country"},
+          {"field": "year", "type": "quantitative", "format": "d", "title": "Year"},
+          {"field": "share_gdp", "type": "quantitative", "format": ".2f", "title": "% of GDP"},
+          {"field": "index", "type": "quantitative", "format": ".0f", "title": "Index"}
+        ]
+      }
+    },
+    {
+      "data": {"values": [{"year": 2021.7}]},
+      "mark": {"type": "rule", "strokeDash": [4, 4], "color": "grey"},
+      "encoding": {"x": {"field": "year", "type": "quantitative"}}
+    }
+  ]
+}
