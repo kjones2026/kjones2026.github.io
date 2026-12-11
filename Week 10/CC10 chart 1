@@ -1,0 +1,28 @@
+import io
+import requests
+import pandas as pd
+
+URL = ("https://ourworldindata.org/grapher/"
+       "military-spending-as-a-share-of-gdp-sipri.csv"
+       "?v=1&csvType=full&useColumnShortNames=false")
+
+# 1. Download (OWID may block requests without a User-Agent)
+response = requests.get(URL, headers={"User-Agent": "Our World In Data data fetch/1.0"})
+response.raise_for_status()
+df = pd.read_csv(io.StringIO(response.text))
+print(df.columns.tolist())
+
+# 2. Keep the AUKUS countries from 2000 onwards
+df = df.rename(columns={df.columns[3]: "spend"})   # the value column
+aukus = ["Australia", "United Kingdom", "United States"]
+df = df[df["Entity"].isin(aukus) & (df["Year"] >= 2000)].copy()
+
+# 3. Index to 2021 = 100 (AUKUS announced September 2021)
+base = df[df["Year"] == 2021].set_index("Entity")["spend"]
+df["index"] = df["spend"] / df["Entity"].map(base) * 100
+
+# 4. Save as JSON for Vega-Lite
+df = df[["Entity", "Year", "spend", "index"]].round(2)
+print(df.tail(6))
+df.to_json("aukus_spending.json", orient="records")
+print("Saved aukus_spending.json")
