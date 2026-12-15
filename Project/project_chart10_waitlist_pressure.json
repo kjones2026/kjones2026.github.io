@@ -1,0 +1,25 @@
+{
+ "$schema":"https://vega.github.io/schema/vega-lite/v5.json",
+ "title":{"text":"Waiting for a home against FDV demand, 2024–25","subtitle":["Waitlist households per 100 social housing homes (x) against FDV clients per 10,000 people (y). Right = a longer queue relative to supply.","Circles: waitlist includes Indigenous community housing applicants. Diamonds: it excludes them. *Victoria's FDV recording changed in 2018–19.","▲ The Northern Territory's FDV rate (212) is off the scale, so it is shown at the top edge at its true horizontal position.","Sources: AIHW Housing assistance in Australia 2026 (HOUSEHOLDS.26, SOCIALSHARE.1); AIHW Specialist Homelessness Services Collection"],"anchor":"start","subtitleFontSize":11,"subtitleColor":"#555"},
+ "width":520,"height":330,
+ "data":{"values":[
+  {"state":"NSW","waitlist":65569,"sh":148184,"per100_stock":44.2,"rate":31.9,"ich":"Excludes them","kind":"ok"},
+  {"state":"Victoria*","waitlist":56234,"sh":80435,"per100_stock":69.9,"rate":66.5,"ich":"Excludes them","kind":"flagged"},
+  {"state":"Queensland","waitlist":31496,"sh":75820,"per100_stock":41.5,"rate":32.8,"ich":"Includes Indigenous community housing applicants","kind":"ok"},
+  {"state":"WA","waitlist":22377,"sh":42174,"per100_stock":53.1,"rate":41.6,"ich":"Excludes them","kind":"ok"},
+  {"state":"SA","waitlist":15823,"sh":44478,"per100_stock":35.6,"rate":29.2,"ich":"Includes Indigenous community housing applicants","kind":"ok"},
+  {"state":"Tasmania","waitlist":5613,"sh":15150,"per100_stock":37.0,"rate":28.6,"ich":"Excludes them","kind":"ok"},
+  {"state":"ACT","waitlist":3402,"sh":11546,"per100_stock":29.5,"rate":38.6,"ich":"Excludes them","kind":"ok"}
+ ]},
+ "encoding":{"x":{"field":"per100_stock","type":"quantitative","title":"Households on the waitlist per 100 social housing homes","scale":{"domain":[25,75]}},"y":{"field":"rate","type":"quantitative","title":"FDV clients per 10,000 people (2024–25)","scale":{"domain":[0,75]}}},
+ "layer":[
+  {"mark":{"type":"point","filled":true,"size":160,"opacity":0.85},"encoding":{"color":{"field":"kind","type":"nominal","scale":{"domain":["ok","flagged"],"range":["#c8102e","#999999"]},"legend":null},"tooltip":[{"field":"state","title":"State"},{"field":"waitlist","title":"Households on waitlist","format":","},{"field":"sh","title":"Social housing homes","format":","},{"field":"per100_stock","title":"Waitlist per 100 homes","format":".0f"},{"field":"rate","title":"FDV clients per 10,000","format":".0f"}],"shape":{"field":"ich","type":"nominal","scale":{"domain":["Includes Indigenous community housing applicants","Excludes them"],"range":["circle","diamond"]},"legend":{"title":"Waitlist","orient":"bottom","symbolFillColor":"#888","labelLimit":420,"direction":"horizontal","columns":2,"columnPadding":20}}}},
+  {"transform":[{"filter":"indexof(['SA','Queensland','Tasmania'], datum.state) < 0"}],"mark":{"type":"text","fontSize":11,"align":"left","dx":10},"encoding":{"text":{"field":"state"},"color":{"value":"#222"}}},
+  {"transform":[{"filter":"datum.state == 'SA'"}],"mark":{"type":"text","fontSize":11,"align":"right","dx":-10},"encoding":{"text":{"field":"state"},"color":{"value":"#222"}}},
+  {"transform":[{"filter":"datum.state == 'Queensland'"}],"mark":{"type":"text","fontSize":11,"align":"center","dy":-14},"encoding":{"text":{"field":"state"},"color":{"value":"#222"}}},
+  {"transform":[{"filter":"datum.state == 'Tasmania'"}],"mark":{"type":"text","fontSize":11,"align":"center","dy":16},"encoding":{"text":{"field":"state"},"color":{"value":"#222"}}},
+  {"data":{"values":[{"state":"NT: 212 per 10,000 (off the scale)","x":46.4,"y":72.5}]},"mark":{"type":"point","shape":"triangle-up","filled":true,"size":160,"color":"#999"},"encoding":{"x":{"field":"x","type":"quantitative"},"y":{"field":"y","type":"quantitative"}}},
+  {"data":{"values":[{"state":"NT: 212 per 10,000 (off the scale)","x":46.4,"y":72.5}]},"mark":{"type":"text","align":"left","dx":10,"fontSize":11,"color":"#222"},"encoding":{"x":{"field":"x","type":"quantitative"},"y":{"field":"y","type":"quantitative"},"text":{"field":"state"}}}
+ ],
+ "config":{"view":{"stroke":null}}
+}
