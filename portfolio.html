@@ -344,6 +344,48 @@
       </div>
     </section>
 
+    <!-- CC10 (Week 10) -->
+    <section>
+      <div class="chart-description">
+        <h2>CC10. Advanced analytics and machine learning</h2>
+        <p>
+          <em>[Optional: one sentence introducing the two parts below.]</em>
+        </p>
+      </div>
+
+      <div class="chart-row stacked">
+
+        <!-- 1. Advanced analytics chart -->
+        <div class="chart-item">
+          <h3>Advanced analytics chart: military spending and AUKUS</h3>
+          <figure id="Figure19"></figure>
+          <p>
+            <em>[Write a short description of what this chart shows, in your own words.]</em>
+          </p>
+        </div>
+
+        <!-- 2. Machine learning -->
+        <div class="chart-item">
+          <h3>Machine learning: what predicts male life expectancy in Glasgow?</h3>
+          <p>
+            <strong>Hypothesis:</strong>
+            <em>[Paste your own hypothesis here, 25 words or fewer.]</em>
+          </p>
+          <img src="Week%2010/cc10_chart2.png" alt="Bar chart of the change in predicted male life expectancy per standard deviation increase in four deprivation measures. Child poverty has the largest negative effect." style="max-width:100%;">
+          <p>
+            <strong>Comment:</strong>
+            <em>[Paste your own comment here, 25 words or fewer.]</em>
+          </p>
+          <p>
+            <a href="https://colab.research.google.com/drive/1-j49DD55dUgNvgogdrYmsLqIvz6qh7sk?usp=sharing">
+              Google Colab notebook (machine learning analysis)
+            </a>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <script>
@@ -382,6 +424,9 @@
     let chart17 = "Project/project_chart1_shs_clients.json";
     let chart18 = "Project/project_chart3_homelessfdv_map.json";
 
+    // Week 10: advanced analytics chart (the machine learning chart is an image above)
+    let chart19 = "Week%2010/chart_cc10_aukus.json";
+
     vegaEmbed('#Figure1', chart1).catch(console.error);
     vegaEmbed('#Figure2', chart2).catch(console.error);
     vegaEmbed('#Figure3', chart3).catch(console.error);
@@ -399,6 +444,7 @@
     vegaEmbed('#Figure16', chart16).catch(console.error);
     vegaEmbed('#Figure17', chart17).catch(console.error);
     vegaEmbed('#Figure18', chart18).catch(console.error);
+    vegaEmbed('#Figure19', chart19).catch(console.error);
   </script>
 
 </body>
