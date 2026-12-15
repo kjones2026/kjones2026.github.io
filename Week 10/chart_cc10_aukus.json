@@ -3,8 +3,8 @@
   "width": "container",
   "height": 400,
   "title": {
-    "text": "Military spending since AUKUS",
-    "subtitle": "Share of GDP, indexed so 2021 = 100. Dashed line: AUKUS announced (Sept 2021). Source: SIPRI via Our World in Data"
+    "text": "Historical military spending of AUKUS members",
+    "subtitle": "Share of GDP, indexed so 2021 = 100. Source: SIPRI via Our World in Data"
   },
   "data": {"url": "https://kjones2026.github.io/Week%2010/military_spending.csv"},
   "transform": [
@@ -15,24 +15,46 @@
   ],
   "layer": [
     {
-      "mark": {"type": "line", "strokeWidth": 3, "point": true},
+      "mark": {"type": "line", "point": true, "strokeWidth": 3},
       "encoding": {
-        "x": {"field": "year", "type": "quantitative", "axis": {"format": "d", "title": null}},
-        "y": {"field": "index", "type": "quantitative",
-              "scale": {"zero": false}, "title": "Index (2021 = 100)"},
-        "color": {"field": "entity", "type": "nominal", "title": null},
-        "tooltip": [
-          {"field": "entity", "title": "Country"},
-          {"field": "year", "type": "quantitative", "format": "d", "title": "Year"},
-          {"field": "share_gdp", "type": "quantitative", "format": ".2f", "title": "% of GDP"},
-          {"field": "index", "type": "quantitative", "format": ".0f", "title": "Index"}
-        ]
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": null,
+          "axis": {"format": "d", "grid": false}
+        },
+        "y": {
+          "field": "index",
+          "type": "quantitative",
+          "title": "Index (2021 = 100)",
+          "scale": {"zero": false}
+        },
+        "color": {
+          "field": "entity",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Australia", "United Kingdom", "United States"],
+            "range": ["#4c78a8", "#f58518", "#e45756"]
+          }
+        }
       }
     },
     {
-      "data": {"values": [{"year": 2021.7}]},
-      "mark": {"type": "rule", "strokeDash": [4, 4], "color": "grey"},
-      "encoding": {"x": {"field": "year", "type": "quantitative"}}
+      "data": {"values": [{"x": 2021.7}]},
+      "mark": {"type": "rule", "strokeDash": [6, 4], "color": "gray"},
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"}
+      }
+    },
+    {
+      "data": {"values": [{"x": 2021.7, "label": "AUKUS agreement (Sept 2021)"}]},
+      "mark": {"type": "text", "align": "right", "baseline": "top", "dx": -6, "fontSize": 12, "color": "#555"},
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"datum": 144, "type": "quantitative"},
+        "text": {"field": "label"}
+      }
     }
   ]
 }
