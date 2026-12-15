@@ -6,7 +6,7 @@
     "text": "Military spending since AUKUS",
     "subtitle": "Share of GDP, indexed so 2021 = 100. Dashed line: AUKUS announced (Sept 2021). Source: SIPRI via Our World in Data"
   },
-  "data": {"url": "military_spending.csv"},
+  "data": {"url": "https://kjones2026.github.io/Week%2010/military_spending.csv"},
   "transform": [
     {"filter": "indexof(['Australia','United Kingdom','United States'], datum.entity) >= 0 && datum.year >= 2000"},
     {"calculate": "datum.year === 2021 ? datum.share_gdp : null", "as": "base_value"},
