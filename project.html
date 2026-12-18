@@ -19,6 +19,8 @@
     .placeholder { color: var(--muted); font-style: italic; }
     .chart-item { max-width: 100%; }
     .chart-item figure { max-width: 100%; overflow-x: auto; }   /* wide charts scroll instead of overflowing */
+    .breaker { margin: 3.5rem 0 1.5rem; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+    .breaker p { color: var(--muted); font-style: italic; margin-top: 0.25rem; }
     #word-count {
       position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
       background: var(--ink); color: var(--white);
@@ -59,7 +61,7 @@
       <p class="count placeholder">[Write your aims here.]</p>
     </section>
 
-    <!-- ============ CHARTS (5 to 8 allowed; each loads from the Project folder) ============ -->
+    <!-- ============ MAIN STORY: 8 charts (5 to 8 allowed; each loads from the Project folder) ============ -->
 
     <section id="charts">
       <h2>Charts</h2>
@@ -125,6 +127,49 @@
       </div>
     </section>
 
+    <!-- ============ ALTERNATE OPTIONS: charts not in the main story. DELETE THIS WHOLE SECTION (and the Figure9 to Figure13 lines in the script) BEFORE SUBMITTING. ============ -->
+
+    <section id="alternates">
+      <div class="breaker">
+        <h2>Alternate options</h2>
+        <p>Charts not in the main story, kept here for comparison. Their notes are not part of the word count.</p>
+      </div>
+
+      <div class="chart-row stacked">
+
+        <div class="chart-item">
+          <h3>Alternate A: People helped by homelessness services</h3>
+          <figure id="Figure9" aria-label="Alternate A: people helped by homelessness services"></figure>
+          <p class="small">All clients, not only FDV. The vertical axis does not start at zero, which makes the rise look larger than it is.</p>
+        </div>
+
+        <div class="chart-item">
+          <h3>Alternate B: Where people stayed on Census night</h3>
+          <figure id="Figure10" aria-label="Alternate B: where people stayed on Census night"></figure>
+          <p class="small">Explains why the Northern Territory's count is high: mostly severe overcrowding, not rough sleeping.</p>
+        </div>
+
+        <div class="chart-item">
+          <h3>Alternate C: Homelessness map with the FDV layer</h3>
+          <figure id="Figure11" aria-label="Alternate C: homelessness map with FDV layer"></figure>
+          <p class="small">Could replace Chart 4. Adds FDV clients as bubbles on the Census homelessness map.</p>
+        </div>
+
+        <div class="chart-item">
+          <h3>Alternate D: Vulnerabilities of clients</h3>
+          <figure id="Figure12" aria-label="Alternate D: vulnerabilities of clients"></figure>
+          <p class="small">Shows FDV is one of several overlapping vulnerabilities. Uses clients aged 10 and over, so the FDV figure (37%) is not the same base as other FDV figures.</p>
+        </div>
+
+        <div class="chart-item">
+          <h3>Alternate E: Social housing, homelessness and FDV, indexed</h3>
+          <figure id="Figure13" aria-label="Alternate E: social housing, homelessness and FDV indexed"></figure>
+          <p class="small">National version of Chart 5. The FDV line is distorted by Victoria's recording change from 2018 to 2019.</p>
+        </div>
+
+      </div>
+    </section>
+
     <section id="data">
       <h2>Data</h2>
       <!-- Your data: the sources you used, how you accessed them, and notes on automation and/or replication. -->
@@ -146,22 +191,24 @@
   </main>
 
   <script>
-    // Charts 1 to 7: one list of charts, embedded by one loop (the files are in the Project folder of the repository)
+    // Charts 1 to 7 (main story) and alternates A to E: one list of charts, embedded by one loop.
+    // The files are in the Project folder of the repository. Chart 8 (rents) is drawn separately below.
     const charts = [
-      { id: "Figure1", file: "Project/project_chart0_theory_diagram.json" },
-      { id: "Figure2", file: "Project/project_chart4_main_reasons.json" },
-      { id: "Figure3", file: "Project/project_chart_fdv_heatmap.json" },
-      { id: "Figure4", file: "Project/project_chart3_homeless_map.json" },
-      { id: "Figure5", file: "Project/project_chart9_socialhousing_fdv_changes.json" },
-      { id: "Figure6", file: "Project/project_chart10_waitlist_pressure.json" },
-      { id: "Figure7", file: "Project/project_chart7_housing_need_met.json" }
+      // ----- main story -----
+      { id: "Figure1",  file: "Project/project_chart0_theory_diagram.json" },
+      { id: "Figure2",  file: "Project/project_chart4_main_reasons.json" },
+      { id: "Figure3",  file: "Project/project_chart_fdv_heatmap.json" },
+      { id: "Figure4",  file: "Project/project_chart3_homeless_map.json" },
+      { id: "Figure5",  file: "Project/project_chart9_socialhousing_fdv_changes.json" },
+      { id: "Figure6",  file: "Project/project_chart10_waitlist_pressure.json" },
+      { id: "Figure7",  file: "Project/project_chart7_housing_need_met.json" },
+      // ----- alternate options (delete these five lines when the section above is deleted) -----
+      { id: "Figure9",  file: "Project/project_chart1_shs_clients.json" },
+      { id: "Figure10", file: "Project/project_chart2_census_groups.json" },
+      { id: "Figure11", file: "Project/project_chart3_homelessfdv_map.json" },
+      { id: "Figure12", file: "Project/project_chart5_vulnerabilities.json" },
+      { id: "Figure13", file: "Project/project_chart6_supply_and_demand.json" }
     ];
-    // Charts kept in the repository but not on the page (swap one in by changing a file name above):
-    //   Project/project_chart1_shs_clients.json
-    //   Project/project_chart2_census_groups.json
-    //   Project/project_chart3_homelessfdv_map.json
-    //   Project/project_chart5_vulnerabilities.json
-    //   Project/project_chart6_supply_and_demand.json
 
     charts.forEach(function (chart) {
       vegaEmbed("#" + chart.id, chart.file, { actions: { export: true, source: false, compiled: false, editor: false } })
