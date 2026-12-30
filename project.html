@@ -27,6 +27,9 @@
       border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; background: var(--white);
     }
     .chart-links a:hover { background: var(--ink); color: var(--paper); }
+    /* Reference list: hanging indent, not counted in the word limit (no class="count") */
+    .references { list-style: none; padding: 0; max-width: 42rem; }
+    .references li { padding-left: 1.5rem; text-indent: -1.5rem; margin-bottom: 0.6rem; }
     #word-count {
       position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
       background: var(--ink); color: var(--white);
@@ -61,7 +64,7 @@
 
     <section id="aims">
       <h2>Aims</h2>
-      <p class="count">In Australia, one woman is killed nearly every 11 days by an intimate partner (AIHW, 2025). Many find it difficult to leave. In Farmer and Tiefenthaler’s (1997) model, a woman’s “threat point” is how well off she would be if she left, so limited income, support and housing outside the relationship lower it and make staying more likely.</p>
+      <p class="count">In Australia, one woman is killed nearly every 11 days by an intimate partner (AIHW, 2025a). Many find it difficult to leave. In Farmer and Tiefenthaler’s (1997) model, a woman’s “threat point” is how well off she would be if she left, so limited income, support and housing outside the relationship lower it and make staying more likely.</p>
       <p class="count">This project examines whether family and domestic violence (FDV) is increasing demand for homelessness services, and how well existing social service policies and the current housing market meet the need of women fleeing such violence for safe housing.</p>
     </section>
 
@@ -148,6 +151,21 @@
     <section id="tools">
       <h2>Tools</h2>
       <p class="count">I used Python (pandas) in Google Colab to clean, create, and save bespoke csv files from the large government datasets. I then built the charts using Vega-Lite. All raw excel data, csv files and json files have been embedded on my GitHub Repository under ‘Project’.</p>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ul class="references">
+        <li>Australian Bureau of Statistics (2023) <em>Estimating Homelessness: Census, 2021</em>. Canberra: ABS. Available at: https://www.abs.gov.au/statistics/people/housing/estimating-homelessness-census/latest-release (Accessed: [date]).</li>
+        <li>Australian Bureau of Statistics (2026) <em>Consumer Price Index, Australia</em> [dataflow CPI, version 2.0.0, rents], ABS Data API. Available at: https://data.api.abs.gov.au/rest/data/ABS,CPI,2.0.0/ (Accessed: [date]).</li>
+        <li>Australian Institute of Health and Welfare (2025a) <em>Domestic homicide</em>. Canberra: AIHW. Available at: https://www.aihw.gov.au/family-domestic-and-sexual-violence/responses-and-outcomes/domestic-homicide (Accessed: [date]).</li>
+        <li>Australian Institute of Health and Welfare (2025b) <em>Specialist homelessness services annual report 2024–25</em>, Cat. no. HOU 343. Canberra: AIHW. Available at: https://www.aihw.gov.au/reports/homelessness-services/specialist-homelessness-services-annual-report-24 (Accessed: [date]).</li>
+        <li>Australian Institute of Health and Welfare (2026) <em>Housing assistance in Australia 2026</em>, Cat. no. HOU 345. Canberra: AIHW. Available at: https://www.aihw.gov.au/reports/housing-assistance/housing-assistance-in-australia-2026 (Accessed: [date]).</li>
+        <li>Australian National Audit Office (2026) <em>[check exact title on the ANAO page]</em>, Auditor-General Report No. 3 2026–27. Canberra: ANAO. Available at: https://www.anao.gov.au/work/performance-audit/design-and-implementation-of-the-national-housing-accord-and-the-housing-australian-future-fund-0 (Accessed: [date]).</li>
+        <li>Farmer, A. and Tiefenthaler, J. (1997) ‘An economic analysis of domestic violence’, <em>Review of Social Economy</em>, 55(3), pp. 337–358. doi:10.1080/00346769700000004.</li>
+        <li>Flanagan, K., Blunden, H., valentine, k. and Henriette, J. (2019) <em>Housing outcomes after domestic and family violence</em>, AHURI Final Report No. 311. Melbourne: Australian Housing and Urban Research Institute. doi:10.18408/ahuri-4116101.</li>
+        <li>O’Flaherty, B. (1995) ‘[check title]’, <em>Journal of Housing Economics</em>, 4(1), pp. 13–49.</li>
+      </ul>
     </section>
 
   </main>
