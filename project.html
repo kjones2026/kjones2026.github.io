@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project | Billie Jones</title>
+  <meta name="description" content="Is family and domestic violence driving demand on Australian homelessness services, and where is the social services system failing to meet it? Eight interactive charts using AIHW and ABS data.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
@@ -16,11 +17,16 @@
 
   <style>
     /* Small additions for this page only */
-    .placeholder { color: var(--muted); font-style: italic; }
     .chart-item { max-width: 100%; }
     .chart-item figure { max-width: 100%; overflow-x: auto; }   /* wide charts scroll instead of overflowing */
-    .breaker { margin: 3.5rem 0 1.5rem; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
-    .breaker p { color: var(--muted); font-style: italic; margin-top: 0.25rem; }
+    .count-list { max-width: 42rem; padding-left: 1.25rem; margin: 0.5rem 0 1rem; }
+    /* The bubbles under each chart: Source, Code, Colab notebook */
+    .chart-links { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chart-links a {
+      display: inline-block; padding: 0.3rem 0.9rem; font-size: 0.9rem; font-weight: 700; line-height: 1.4;
+      border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; background: var(--white);
+    }
+    .chart-links a:hover { background: var(--ink); color: var(--paper); }
     #word-count {
       position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
       background: var(--ink); color: var(--white);
@@ -45,182 +51,160 @@
 
   <main>
     <h1>Family violence, homelessness and housing in Australia</h1>
-    <!-- Working title: replace it with your own project title if you prefer -->
 
     <ul class="contact-row">
       <li><a href="https://github.com/kjones2026/kjones2026.github.io">GitHub repository</a></li>
       <li><a href="https://github.com/kjones2026/kjones2026.github.io/tree/main/Project">Project data and charts</a></li>
-      <li><a href="PASTE-YOUR-COLAB-LINK-HERE">Colab notebook</a></li>
+      <li><a href="https://github.com/kjones2026/kjones2026.github.io/tree/main/Project/Colab_Notebooks">Colab notebooks</a></li>
     </ul>
 
-    <!-- ============ TEXT: 800 words in total across all four sections plus the chart sentences (add ?words to the page address to see a live count) ============ -->
+    <!-- ============ TEXT: 800 words in total (add ?words to the page address to see a live count) ============ -->
 
     <section id="aims">
       <h2>Aims</h2>
-      <!-- Your aims: the goal of your project. -->
-      <p class="count placeholder">[Write your aims here.]</p>
+      <p class="count"><strong>Question:</strong> Is Family and Domestic Violence (FDV) driving an increased demand on homelessness services in Australia, and where is our social services system failing to meet this demand?</p>
+      <p class="count">In Australia, one woman is killed nearly every 11 days by an intimate partner (AIHW, 2025). Many find it difficult to leave. In Farmer and Tiefenthaler’s (1997) model, a woman’s “threat point” is how well off she would be if she left, so limited income, support and housing outside the relationship lower it and make staying more likely.</p>
+      <p class="count">This project examines whether family and domestic violence (FDV) is increasing demand for homelessness services, and how well existing social service policies and the current housing market meet the need of women fleeing such violence for safe housing.</p>
     </section>
 
-    <!-- ============ MAIN STORY: 8 charts (5 to 8 allowed; each loads from the Project folder) ============ -->
+    <!-- ============ CHARTS 1 to 8 (each loads from the Project folder; bubbles are built from the list in the script) ============ -->
 
     <section id="charts">
       <h2>Charts</h2>
       <div class="chart-row stacked">
 
-        <!-- Chart 1: THE THEORY. Illustration, not data. Cite O'Flaherty (1995), Journal of Housing Economics 4: 13-49. -->
         <div class="chart-item">
           <h3>Chart 1</h3>
-          <figure id="Figure1" aria-label="Chart 1: the theory"></figure>
-          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
+          <p class="count">Homelessness support clients have increased by approximately 6% nationally since 2022, almost back to pre-COVID levels.</p>
+          <figure id="Figure1" aria-label="Chart 1: demand for specialist homelessness services over time"></figure>
+          <ul class="chart-links" id="Links1" aria-label="Links for chart 1"></ul>
         </div>
 
-        <!-- Chart 2: HOW BIG IS FDV'S ROLE. FDV is the largest single main reason people seek help (27%, 2024-25). -->
         <div class="chart-item">
           <h3>Chart 2</h3>
+          <p class="count">In that time, pandemic-era support ended, but FDV (27%) was the single greatest reason for those seeking support, followed by variations of issues with accessing the housing market. Female clients were most affected, with approximately one-third (34%) of all women reporting FDV as their primary reason for seeking help, compared with 16% for men.</p>
           <figure id="Figure2" aria-label="Chart 2: main reasons for seeking help"></figure>
-          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
+          <ul class="chart-links" id="Links2" aria-label="Links for chart 2"></ul>
         </div>
 
-        <!-- Chart 3: WHERE FDV DEMAND IS HIGHEST AND HOW IT HAS CHANGED. NT 121 to 212 per 10,000; Victoria* has a recording change from 2018-19. -->
         <div class="chart-item">
           <h3>Chart 3</h3>
-          <figure id="Figure3" aria-label="Chart 3: FDV clients by state and year"></figure>
-          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
+          <p class="count">Homelessness clients experiencing FDV per 10,000 people increased in most jurisdictions since 2011–12. Nationally, the number of FDV clients rose approximately 8% since 2021–22, accounting for about half of the spike in Chart 1.</p>
+          <figure id="Figure3" aria-label="Chart 3: heatmap of FDV clients per 10,000 people by state and year"></figure>
+          <ul class="chart-links" id="Links3" aria-label="Links for chart 3"></ul>
         </div>
 
-        <!-- Chart 4: WHERE HOMELESSNESS IS CONCENTRATED. Highest in remote areas; the NT count is mostly severe overcrowding. -->
         <div class="chart-item">
           <h3>Chart 4</h3>
-          <figure id="Figure4" aria-label="Chart 4: homelessness map"></figure>
-          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
+          <p class="count">While FDV is a key driver for people seeking homelessness support, the experience of homelessness remains highest in rural areas in Australia. In O’Flaherty’s theory FDV cuts household resources, but housing markets set the threshold (<a href="https://ideas.repec.org/a/eee/jhouse/v4y1995i1p13-49.html" target="_blank" rel="noopener">source</a>). Future policy needs to address housing supply alongside FDV support, starting in remote regions.</p>
+          <figure id="Figure4" aria-label="Chart 4: map of homelessness per 10,000 residents"></figure>
+          <ul class="chart-links" id="Links4" aria-label="Links for chart 4"></ul>
         </div>
 
-        <!-- Chart 5: THE THEORY'S TEST, STATE BY STATE. Social homes grew under 10% in six of eight states; FDV demand rose in seven of eight. NT is measured 2018 to 2025. -->
         <div class="chart-item">
           <h3>Chart 5</h3>
-          <figure id="Figure5" aria-label="Chart 5: change in social housing and FDV demand by state"></figure>
-          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
+          <p class="count">This policy implication is supported by reported unmet demand for medium- to long-term housing among homelessness service clients experiencing FDV.</p>
+          <figure id="Figure5" aria-label="Chart 5: whether housing need is met for FDV clients"></figure>
+          <ul class="chart-links" id="Links5" aria-label="Links for chart 5"></ul>
         </div>
 
-        <!-- Chart 6: WAITLIST PRESSURE. Victoria has the longest queue relative to homes; NT is off the scale; waitlist definitions differ by state. -->
         <div class="chart-item">
           <h3>Chart 6</h3>
-          <figure id="Figure6" aria-label="Chart 6: waitlists and FDV demand"></figure>
-          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
+          <p class="count">Social housing is often the most accessible medium- to long-term option for those at risk of or experiencing homelessness. However, the number of FDV clients per 10,000 people has rapidly outgrown social housing in almost every jurisdiction and is likely a contributing factor for unmet needs in chart 5. In 2024, the Federal Government committed to building 20,000 social homes through the Housing Australia Future Fund, as part of a 40,000-home social and affordable target. By May 2026, fewer than 4% of those homes had been completed (ANAO, 2026).</p>
+          <p class="count"><em>Note: South Australia is the exception. Client numbers measure service contact, not underlying need, and SA restructured its homelessness services in 2021, so this may reflect recording rather than reduced violence.</em></p>
+          <figure id="Figure6" aria-label="Chart 6: change in social housing and FDV clients by state"></figure>
+          <ul class="chart-links" id="Links6" aria-label="Links for chart 6"></ul>
         </div>
 
-        <!-- Chart 7: THE EXIT PATHWAY. Short-term help is mostly provided; long-term housing mostly is not. -->
         <div class="chart-item">
           <h3>Chart 7</h3>
-          <figure id="Figure7" aria-label="Chart 7: is the need for housing help being met"></figure>
-          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
-        </div>
-
-        <!-- Chart 8: RENTS (live from the ABS Data API). Rents have risen fastest in Perth and Brisbane and barely in Canberra and Hobart. -->
-        <div class="chart-item">
-          <h3>Chart 8</h3>
-          <figure id="Figure8" aria-label="Chart 8: rents by capital city"></figure>
+          <p class="count">The national housing market is also experiencing an increased and inelastic demand. The cost of rent has increased by about 8% on average over the past 24 months.</p>
+          <ul class="count-list"><li class="count">Rental costs grew at a slower rate in Darwin (Northern Territory), where both homelessness and FDV rates are the highest nationally. Additional research required for future policy application, potentially with focus on best support mechanisms for Indigenous Australians who comprise 30% of jurisdiction’s population (<a href="https://www.qgso.qld.gov.au/issues/2791/population-aboriginal-torres-strait-islander-qlders-20210630.pdf" target="_blank" rel="noopener">source</a>).</li></ul>
+          <figure id="Figure7" aria-label="Chart 7: rental prices by capital city"></figure>
           <p id="rents-note" class="small"></p>
-          <p class="count placeholder">[Optional: a sentence on this chart.]</p>
+          <ul class="chart-links" id="Links7" aria-label="Links for chart 7"></ul>
         </div>
 
-      </div>
-    </section>
-
-    <!-- ============ ALTERNATE OPTIONS: charts not in the main story. DELETE THIS WHOLE SECTION (and the Figure9 to Figure13 lines in the script) BEFORE SUBMITTING. ============ -->
-
-    <section id="alternates">
-      <div class="breaker">
-        <h2>Alternate options</h2>
-        <p>Charts not in the main story, kept here for comparison. Their notes are not part of the word count.</p>
-      </div>
-
-      <div class="chart-row stacked">
-
-        <div class="chart-item">
-          <h3>Alternate A: People helped by homelessness services</h3>
-          <figure id="Figure9" aria-label="Alternate A: people helped by homelessness services"></figure>
-          <p class="small">All clients, not only FDV. The vertical axis does not start at zero, which makes the rise look larger than it is.</p>
+        <div class="chart-item" id="conclusions">
+          <h3>Chart 8: Conclusion</h3>
+          <p class="count">Partly, yes. FDV is the largest single reason people seek help (27%) and accounts for about half of the rise in clients since 2021–22. The system fails at the exit: 71% of FDV clients needing long-term housing were neither housed nor referred, while social housing grew slowly and rents rose about 8% in two years. These patterns are consistent with Farmer and Tiefenthaler’s model: without affordable housing, leaving is not viable. Client numbers measure service contact, not underlying need.</p>
+          <figure id="Figure8" aria-label="Chart 8: illustration of how outside options affect leaving a violent relationship"></figure>
+          <ul class="chart-links" id="Links8" aria-label="Links for chart 8"></ul>
         </div>
 
-        <div class="chart-item">
-          <h3>Alternate B: Where people stayed on Census night</h3>
-          <figure id="Figure10" aria-label="Alternate B: where people stayed on Census night"></figure>
-          <p class="small">Explains why the Northern Territory's count is high: mostly severe overcrowding, not rough sleeping.</p>
-        </div>
-
-        <div class="chart-item">
-          <h3>Alternate C: Homelessness map with the FDV layer</h3>
-          <figure id="Figure11" aria-label="Alternate C: homelessness map with FDV layer"></figure>
-          <p class="small">Could replace Chart 4. Adds FDV clients as bubbles on the Census homelessness map.</p>
-        </div>
-
-        <div class="chart-item">
-          <h3>Alternate D: Vulnerabilities of clients</h3>
-          <figure id="Figure12" aria-label="Alternate D: vulnerabilities of clients"></figure>
-          <p class="small">Shows FDV is one of several overlapping vulnerabilities. Uses clients aged 10 and over, so the FDV figure (37%) is not the same base as other FDV figures.</p>
-        </div>
-
-        <div class="chart-item">
-          <h3>Alternate E: Social housing, homelessness and FDV, indexed</h3>
-          <figure id="Figure13" aria-label="Alternate E: social housing, homelessness and FDV indexed"></figure>
-          <p class="small">National version of Chart 5. The FDV line is distorted by Victoria's recording change from 2018 to 2019.</p>
-        </div>
-
+        <!-- Chart 8 above is also the project's conclusion. Original wording (before the answer-first rewrite):
+             Economic theory explains why housing sits at the centre of this problem. In Farmer and Tiefenthaler's (1997) bargaining model, a woman stays in
+             a violent relationship only while life inside it is at least as good as her "threat point". This is her best alternative outside the relationship,
+             shaped by her income, support and housing options. The pattern in this project, with rising FDV client numbers and limited social housing growth,
+             is consistent with housing being a key constraint. More social and affordable housing would give women leaving violent relationships a safer place to go. -->
       </div>
     </section>
 
     <section id="data">
       <h2>Data</h2>
-      <!-- Your data: the sources you used, how you accessed them, and notes on automation and/or replication. -->
-      <p class="count placeholder">[Write about your data here.]</p>
+      <p class="count">Official federal government surveys were the primary source of data for this project.</p>
+      <p class="count">The <strong>Australian Institute of Health and Welfare (AIHW)</strong> publishes annual reports with comprehensive ‘tables’ of data splits from various agencies, surveys, and national administrative records. Annual report tables and historical data (2011–2025) were used as the basis of the social housing, and homelessness client-related data. Python was used in Google Colab to create bespoke csv files that formed the basis of the charts which used this data.</p>
+      <p class="count">The <strong>Australian Bureau of Statistics (ABS)</strong> was my second essential source. I used similar methods for chart 4 on the count of people experiencing homelessness by region. However, for chart 7 on rental prices, I used the API data which the ABS updates every month, and refreshes automatically each time the website is launched, with a fall-back to a saved copy on my GitHub Repository.</p>
     </section>
 
     <section id="tools">
       <h2>Tools</h2>
-      <!-- Your tools: how you cleaned and analysed the data, the tools you used, any challenges and how you overcame them. -->
-      <p class="count placeholder">[Write about your tools here.]</p>
-    </section>
-
-    <section id="conclusions">
-      <h2>Conclusions</h2>
-      <!-- Your conclusions: what you take from all of this. -->
-      <p class="count placeholder">[Write your conclusions here.]</p>
+      <p class="count">I used Python (pandas) in Google Colab to clean, create, and save bespoke csv files from the large government datasets. I then built the charts using Vega-Lite. All raw excel data, csv files and json files have been embedded on my GitHub Repository under ‘Project’.</p>
     </section>
 
   </main>
 
   <script>
-    // Charts 1 to 7 (main story) and alternates A to E: one list of charts, embedded by one loop.
-    // The files are in the Project folder of the repository. Chart 8 (rents) is drawn separately below.
+    // ---------- Where things live (change these three lines if the repository is renamed) ----------
+    const GITHUB_FILES = "https://github.com/kjones2026/kjones2026.github.io/blob/main/Project/";
+    const COLAB_FILES  = "https://colab.research.google.com/github/kjones2026/kjones2026.github.io/blob/main/Project/Colab_Notebooks/";
+    const CHART_FOLDER = "Project/";
+
+    // ---------- The eight charts, in order ----------
+    // links: each [label, address] becomes a bubble under the chart. "CODE" links to this chart's Vega-Lite JSON on GitHub;
+    // "COLAB" opens this chart's notebook (same file name, ending .ipynb) in Google Colab straight from GitHub.
+    // To add or change a bubble, edit the links list. Use an empty address to hide a bubble.
     const charts = [
-      // ----- main story -----
-      { id: "Figure1",  file: "Project/project_chart0_theory_diagram.json" },
-      { id: "Figure2",  file: "Project/project_chart4_main_reasons.json" },
-      { id: "Figure3",  file: "Project/project_chart_fdv_heatmap.json" },
-      { id: "Figure4",  file: "Project/project_chart3_homeless_map.json" },
-      { id: "Figure5",  file: "Project/project_chart9_socialhousing_fdv_changes.json" },
-      { id: "Figure6",  file: "Project/project_chart10_waitlist_pressure.json" },
-      { id: "Figure7",  file: "Project/project_chart7_housing_need_met.json" },
-      // ----- alternate options (delete these five lines when the section above is deleted) -----
-      { id: "Figure9",  file: "Project/project_chart1_shs_clients.json" },
-      { id: "Figure10", file: "Project/project_chart2_census_groups.json" },
-      { id: "Figure11", file: "Project/project_chart3_homelessfdv_map.json" },
-      { id: "Figure12", file: "Project/project_chart5_vulnerabilities.json" },
-      { id: "Figure13", file: "Project/project_chart6_supply_and_demand.json" }
+      { n: 1, file: "Project_Chart1_Demand_for_specialist_homelessness_services.json", links: [["Source", "https://www.aihw.gov.au/reports/homelessness-services/specialist-homelessness-services-annual-report-24"], "CODE", "COLAB"] },
+      { n: 2, file: "Project_Chart2_Primary_reason_for_seeking_help_from_homelessness_services.json", links: [["Source", "https://www.aihw.gov.au/reports/homelessness-services/specialist-homelessness-services-annual-report-24"], "CODE", "COLAB"] },
+      { n: 3, file: "Project_Chart3_Homelessness_clients_who_have_experienced_FDV.json", links: [["Source", "https://www.aihw.gov.au/reports/homelessness-services/specialist-homelessness-services-annual-report-24"], "CODE", "COLAB"] },
+      { n: 4, file: "Project_Chart4_People_experiencing_homelessness_by_region.json", links: [["Source", "https://www.abs.gov.au/statistics/people/housing/estimating-homelessness-census/latest-release"], "CODE", "COLAB"] },
+      { n: 5, file: "Project_Chart5_Is_housing_demand_being_met.json", links: [["Source", "https://www.aihw.gov.au/reports/homelessness-services/specialist-homelessness-services-annual-report-24"], "CODE", "COLAB"] },
+      { n: 6, file: "Project_Chart6_Social_housing_has_failed_to_grow_at_the_same_rate_as_FDV_clients.json", links: [["Source (social housing)", "https://www.aihw.gov.au/reports/housing-assistance/housing-assistance-in-australia-2026/contents/households-and-waitlists"], ["Source (FDV clients)", "https://www.aihw.gov.au/reports/homelessness-services/specialist-homelessness-services-annual-report-24"], "CODE", "COLAB"] },
+      { n: 7, file: "Project_Chart7_Rental_prices_by_capital_city_against_the_national_average.json", links: [["Source", "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release"], "CODE", ["Live API", "https://data.api.abs.gov.au/rest/data/ABS,CPI,2.0.0/1.115522.10.50.M?startPeriod=2022-01"]] },
+      { n: 8, file: "Project_Chart8_Affordable_housing_policy_is_essential_to_helping_women_safely_leave_violent_relationships.json", links: [["Economic source", "https://doi.org/10.1080/00346769700000004"], ["Case application source", "https://www.ahuri.edu.au/research/final-reports/311"], "CODE"] }
     ];
 
+    // Charts 1 to 6 and 8: one loop embeds them. Chart 7 (rents) is drawn separately below, because it reads the live ABS API.
     charts.forEach(function (chart) {
-      vegaEmbed("#" + chart.id, chart.file, { actions: { export: true, source: false, compiled: false, editor: false } })
-        .catch(function (error) {
-          console.error(chart.file, error);
-          document.getElementById(chart.id).textContent = "This chart could not be loaded: " + chart.file;
-        });
+      const figure = document.getElementById("Figure" + chart.n);
+      if (chart.n !== 7) {
+        vegaEmbed("#Figure" + chart.n, CHART_FOLDER + chart.file, { actions: { export: true, source: false, compiled: false, editor: false } })
+          .catch(function (error) {
+            console.error(chart.file, error);
+            figure.textContent = "This chart could not be loaded: " + chart.file;
+          });
+      }
+
+      // the bubbles
+      const list = document.getElementById("Links" + chart.n);
+      chart.links.forEach(function (link) {
+        let label, url;
+        if (link === "CODE") { label = "Code"; url = GITHUB_FILES + chart.file; }
+        else if (link === "COLAB") { label = "Colab notebook"; url = COLAB_FILES + chart.file.replace(".json", ".ipynb"); }
+        else { label = link[0]; url = link[1]; }
+        if (!url) { console.warn("No address for the '" + label + "' bubble under chart " + chart.n); return; }
+        const item = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener";
+        item.appendChild(a); list.appendChild(item);
+      });
     });
 
-    // ---------- Chart 8: rents by capital city, pulled live from the ABS Data API ----------
+    // ---------- Chart 7: rents by capital city, pulled live from the ABS Data API ----------
     // A loop sends one API request per city, the browser tidies the answers, and the same chart specification then draws them.
     // If the API cannot be reached, the chart falls back to the saved CSV in the repository (Project/rents_by_city.csv).
+    const RENTS_SPEC = CHART_FOLDER + charts[6].file;
     const ABS_URL = "https://data.api.abs.gov.au/rest/data/ABS,CPI,2.0.0/";
     const CITY_CODES = { "50": "Australia", "1": "Sydney", "2": "Melbourne", "3": "Brisbane", "4": "Adelaide",
                          "5": "Perth", "6": "Hobart", "7": "Darwin", "8": "Canberra" };   // from the ABS CL_CPI_REGION codelist
@@ -286,7 +270,7 @@
 
     async function drawRents() {
       const note = document.getElementById("rents-note");
-      const spec = await (await fetch("Project/project_chart8_rents_by_city.json")).json();
+      const spec = await (await fetch(RENTS_SPEC)).json();
       try {
         const rows = await loadRents();
         swapData(spec, rows);
@@ -296,16 +280,15 @@
         console.error("ABS API not reachable, using the saved CSV instead", error);
         note.textContent = "The ABS API could not be reached, so this chart shows the saved copy of the data.";
       }
-      vegaEmbed("#Figure8", spec, { actions: { export: true, source: false, compiled: false, editor: false } });
+      vegaEmbed("#Figure7", spec, { actions: { export: true, source: false, compiled: false, editor: false } });
     }
     drawRents();
 
-    // Word counter: add ?words to the page address (project.html?words) to see it. It counts the text in the sections you write.
+    // Word counter: add ?words to the page address (project.html?words) to see it. It counts the text marked class="count".
     if (new URLSearchParams(window.location.search).has("words")) {
       var total = 0;
       document.querySelectorAll(".count").forEach(function (element) {
-        var words = element.textContent.trim().split(/\s+/).filter(Boolean).length;
-        total += words;
+        total += element.textContent.trim().split(/\s+/).filter(Boolean).length;
       });
       var box = document.createElement("div");
       box.id = "word-count";

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Demand for specialist homelessness services",
+    "subtitle": [
+      "2011–12 to 2024–25 (Australia, national level data)",
+      "Source: AIHW Specialist homelessness services historical tables (table: HIST.CLIENTS)"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleFontStyle": "italic",
+    "subtitleColor": "#444",
+    "subtitlePadding": 4,
+    "offset": 12
+  },
+  "width": 720,
+  "height": 330,
+  "layer": [
+    {
+      "data": { "values": [ { "start": "2020-03-01", "end": "2021-10-01" } ] },
+      "mark": { "type": "rect", "color": "#e4e4e4" },
+      "encoding": {
+        "x":  { "field": "start", "type": "temporal" },
+        "x2": { "field": "end" }
+      }
+    },
+    {
+      "data": { "values": [ { "mid": "2020-11-16" } ] },
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "top",
+        "fontSize": 9,
+        "color": "#6b6b6b",
+        "lineBreak": "\n",
+        "lineHeight": 11
+      },
+      "encoding": {
+        "x": { "field": "mid", "type": "temporal" },
+        "y": { "value": 120 },
+        "text": {
+          "value": "COVID-19\nPandemic:\nAustralian\nfederal\ngovernment\nprovides\nlargest fiscal\nstimulus\npackage for\nindividuals in\ncountry’s\nhistory"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/shs_clients.csv",
+        "format": { "type": "csv" }
+      },
+      "transform": [
+        { "filter": "datum.area === 'National'" },
+        { "calculate": "datetime(toNumber(datum.year) + 1, 0, 1)", "as": "fy_mid" }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#c8102e",
+        "strokeWidth": 2.5,
+        "point": { "color": "#c8102e", "size": 50 }
+      },
+      "encoding": {
+        "x": {
+          "field": "fy_mid",
+          "type": "temporal",
+          "title": "Financial year",
+          "scale": {
+            "domain": [
+              { "year": 2011, "month": 7, "date": 1 },
+              { "year": 2025, "month": 7, "date": 1 }
+            ]
+          },
+          "axis": {
+            "values": [
+              { "year": 2012, "month": 1, "date": 1 },
+              { "year": 2013, "month": 1, "date": 1 },
+              { "year": 2014, "month": 1, "date": 1 },
+              { "year": 2015, "month": 1, "date": 1 },
+              { "year": 2016, "month": 1, "date": 1 },
+              { "year": 2017, "month": 1, "date": 1 },
+              { "year": 2018, "month": 1, "date": 1 },
+              { "year": 2019, "month": 1, "date": 1 },
+              { "year": 2020, "month": 1, "date": 1 },
+              { "year": 2021, "month": 1, "date": 1 },
+              { "year": 2022, "month": 1, "date": 1 },
+              { "year": 2023, "month": 1, "date": 1 },
+              { "year": 2024, "month": 1, "date": 1 },
+              { "year": 2025, "month": 1, "date": 1 }
+            ],
+            "labelExpr": "(toNumber(timeFormat(datum.value,'%Y'))-1) + '–' + slice(timeFormat(datum.value,'%Y'),2)",
+            "labelAngle": 0,
+            "labelFontSize": 11,
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "number",
+          "type": "quantitative",
+          "title": "Number of clients who received specialist homelessness support",
+          "scale": { "zero": false, "nice": true },
+          "axis": { "format": ",d", "titleFontSize": 11 }
+        },
+        "tooltip": [
+          { "field": "year_label", "title": "Financial year", "type": "nominal" },
+          { "field": "number", "title": "Clients", "type": "quantitative", "format": "," },
+          { "field": "rate", "title": "Per 10,000 people", "type": "quantitative", "format": ".1f" }
+        ]
+      }
+    }
+  ],
+  "config": { "view": { "stroke": null } }
+}
