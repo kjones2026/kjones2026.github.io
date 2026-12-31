@@ -30,6 +30,8 @@
     /* Numbered reference list: number sits inline, wrapped lines run flush left (no hanging indent); not counted in the word limit */
     .references { list-style: decimal inside; padding: 0; max-width: 42rem; }
     .references li { margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+    /* Word count shown above the references */
+    .word-total { font-size: 0.9rem; color: var(--muted); margin: 3rem 0 0; }
     #word-count {
       position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
       background: var(--ink); color: var(--white);
@@ -157,6 +159,8 @@
         <li class="count">Map data was large and required joining two data sets with different naming conventions. I translated area names from census into area codes that the map data used and then joined them. I also needed to simplify the map regional data to be a smaller file for faster load time.</li>
       </ol>
     </section>
+
+    <p class="word-total" id="word-total">Word count: 765 / 800 (main text only; the reference list is not included)</p>
 
     <section id="references">
       <h2>References</h2>
@@ -314,6 +318,16 @@
       vegaEmbed("#Figure7", spec, { actions: { export: true, source: false, compiled: false, editor: false } });
     }
     drawRents();
+
+    // Word count shown above the references: counts the text marked class="count" (the main text). The reference list is not included.
+    (function () {
+      var total = 0;
+      document.querySelectorAll(".count").forEach(function (element) {
+        total += element.textContent.trim().split(/\s+/).filter(Boolean).length;
+      });
+      var note = document.getElementById("word-total");
+      if (note) note.textContent = "Word count: " + total + " / 800 (main text only; the reference list is not included)";
+    })();
 
     // Word counter: add ?words to the page address (project.html?words) to see it. It counts the text marked class="count".
     if (new URLSearchParams(window.location.search).has("words")) {
