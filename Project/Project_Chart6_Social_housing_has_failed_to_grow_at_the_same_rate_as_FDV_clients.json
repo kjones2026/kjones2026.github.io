@@ -1,174 +1,170 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Social housing grew slowly in most states while FDV demand rose in most states",
-    "subtitle": [
-      "Percentage change, 2012-2025, same scale in both panels.",
-      "Sources: AIHW Housing assistance in Australia 2026 (SOCIALSHARE.1); AIHW Specialist Homelessness Services Collection"
-    ],
+    "text": ["Social housing has, in most jurisdictions, failed to grow", "at the same rate as homelessness clients experiencing FDV"],
+    "subtitle": ["Percentage change 2012–2025", "*Victoria: FDV recording changed in 2018–19, so its rise is not like-for-like.", "†Northern Territory is measured 2018–2025: its social housing counts are only comparable from 2018.", "Sources: AIHW Housing assistance in Australia 2026 (table: SOCIALSHARE.1); AIHW Specialist Homelessness Services Collection"],
     "anchor": "start",
-    "fontSize": 14,
-    "subtitleFontSize": 11,
-    "subtitleColor": "#555"
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleFontStyle": "italic",
+    "subtitleColor": "#444",
+    "subtitlePadding": 4,
+    "offset": 12
   },
   "data": {
     "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/social_housing_vs_fdv_change.csv",
-    "format": { "type": "csv" }
+    "format": {"type": "csv"}
   },
-  "transform": [
+  "hconcat": [
     {
-      "calculate": "{'New South Wales':'NSW','Victoria*':'Victoria*','Queensland':'Queensland','Western Australia':'WA','South Australia':'SA','Tasmania':'Tasmania','Australian Capital Territory':'ACT','Northern Territory†':'NT†'}[datum.state]",
-      "as": "st"
-    }
-  ],
-  "spacing": 12,
-  "vconcat": [
-    {
-      "spacing": 40,
-      "hconcat": [
-        {
-          "width": 240,
-          "height": 250,
-          "title": { "text": "Number of social housing homes", "anchor": "start", "fontSize": 12 },
-          "encoding": {
-            "y": {
-              "field": "st",
-              "type": "nominal",
-              "sort": ["Queensland","NSW","Victoria*","Tasmania","NT†","WA","ACT","SA"],
-              "title": null,
-              "axis": { "labelFontSize": 12, "domain": false, "ticks": false }
-            },
-            "x": {
-              "field": "pct_social_homes",
-              "type": "quantitative",
-              "title": null,
-              "scale": { "domain": [-0.35, 0.5] },
-              "axis": {
-                "format": ".0%",
-                "grid": true,
-                "values": [-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.5]
-              }
-            }
+      "width": 250,
+      "height": 250,
+      "title": {"text": "Social housing households", "anchor": "start", "fontSize": 12},
+      "encoding": {
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": ["Northern Territory†", "Victoria*", "Western Australia", "Australian Capital Territory", "Queensland", "New South Wales", "South Australia", "Tasmania"],
+          "title": null,
+          "axis": {"labelFontSize": 12, "domain": false, "ticks": false}
+        },
+        "x": {
+          "field": "pct_social_homes",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [-0.35, 0.5]
           },
-          "layer": [
-            {
-              "mark": { "type": "bar", "color": "#1f4e79", "height": { "band": 0.65 } },
-              "encoding": {
-                "tooltip": [
-                  {"field":"state","type":"nominal","title":"Jurisdiction"},
-                  {"field":"base_year","type":"quantitative","title":"Change measured from","format":"d"},
-                  {"field":"social_homes_start","type":"quantitative","title":"Social homes (start)","format":","},
-                  {"field":"social_homes_end","type":"quantitative","title":"Social homes (2025)","format":","},
-                  {"field":"pct_households","type":"quantitative","title":"All households, change","format":"+.0%"},
-                  {"field":"fdv_per_10k_start","type":"quantitative","title":"FDV per 10,000 (start)"},
-                  {"field":"fdv_per_10k_end","type":"quantitative","title":"FDV per 10,000 (2025)"}
-                ]
-              }
-            },
-            { "mark": { "type": "rule", "color": "#333" }, "encoding": { "x": { "datum": 0 } } },
-            {
-              "mark": { "type": "text", "fontSize": 11, "align": "left", "dx": 4 },
-              "transform": [{ "filter": "datum.pct_social_homes >= 0" }],
-              "encoding": {
-                "text": { "field": "pct_social_homes", "type": "quantitative", "format": "+.0%" },
-                "color": { "value": "#222" }
-              }
-            },
-            {
-              "mark": { "type": "text", "fontSize": 11, "align": "right", "dx": -4 },
-              "transform": [{ "filter": "datum.pct_social_homes < 0" }],
-              "encoding": {
-                "text": { "field": "pct_social_homes", "type": "quantitative", "format": "+.0%" },
-                "color": { "value": "#222" }
-              }
-            }
-          ]
+          "axis": {
+            "format": ".0%",
+            "grid": true,
+            "values": [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5]
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "bar",
+            "color": "#1f4e79",
+            "height": {"band": 0.65}
+          },
+          "encoding": {
+            "tooltip": [
+              {"field": "state", "title": "Jurisdiction"},
+              {"field": "base_year", "title": "Change measured from", "format": "d"},
+              {"field": "social_homes_start", "title": "Social housing households (start)", "format": ","},
+              {"field": "social_homes_end", "title": "Social housing households (2025)", "format": ","},
+              {"field": "pct_households", "title": "All households, change", "format": "+.0%"},
+              {"field": "fdv_per_10k_start", "title": "FDV clients per 10,000 (start)", "format": ".1f"},
+              {"field": "fdv_per_10k_end", "title": "FDV clients per 10,000 (2025)", "format": ".1f"}
+            ]
+          }
         },
         {
-          "width": 240,
-          "height": 250,
-          "title": { "text": "FDV clients per 10,000 people", "anchor": "start", "fontSize": 12 },
+          "mark": {"type": "rule", "color": "#333"},
           "encoding": {
-            "y": {
-              "field": "st",
-              "type": "nominal",
-              "sort": ["Queensland","NSW","Victoria*","Tasmania","NT†","WA","ACT","SA"],
-              "title": null,
-              "axis": { "labels": false, "ticks": false, "domain": false }
-            },
-            "x": {
-              "field": "pct_fdv_rate",
-              "type": "quantitative",
-              "title": null,
-              "scale": { "domain": [-0.35, 0.5] },
-              "axis": {
-                "format": ".0%",
-                "grid": true,
-                "values": [-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.5]
-              }
-            }
-          },
-          "layer": [
-            {
-              "mark": { "type": "bar", "color": "#c8102e", "height": { "band": 0.65 } },
-              "encoding": {
-                "tooltip": [
-                  {"field":"state","type":"nominal","title":"Jurisdiction"},
-                  {"field":"base_year","type":"quantitative","title":"Change measured from","format":"d"},
-                  {"field":"social_homes_start","type":"quantitative","title":"Social homes (start)","format":","},
-                  {"field":"social_homes_end","type":"quantitative","title":"Social homes (2025)","format":","},
-                  {"field":"pct_households","type":"quantitative","title":"All households, change","format":"+.0%"},
-                  {"field":"fdv_per_10k_start","type":"quantitative","title":"FDV per 10,000 (start)"},
-                  {"field":"fdv_per_10k_end","type":"quantitative","title":"FDV per 10,000 (2025)"}
-                ]
-              }
-            },
-            { "mark": { "type": "rule", "color": "#333" }, "encoding": { "x": { "datum": 0 } } },
-            {
-              "mark": { "type": "text", "fontSize": 11, "align": "left", "dx": 4 },
-              "transform": [{ "filter": "datum.pct_fdv_rate >= 0" }],
-              "encoding": {
-                "text": { "field": "pct_fdv_rate", "type": "quantitative", "format": "+.0%" },
-                "color": { "value": "#222" }
-              }
-            },
-            {
-              "mark": { "type": "text", "fontSize": 11, "align": "right", "dx": -4 },
-              "transform": [{ "filter": "datum.pct_fdv_rate < 0" }],
-              "encoding": {
-                "text": { "field": "pct_fdv_rate", "type": "quantitative", "format": "+.0%" },
-                "color": { "value": "#222" }
-              }
-            }
-          ]
+            "x": {"datum": 0}
+          }
+        },
+        {
+          "mark": {"type": "text", "fontSize": 11, "align": "left", "dx": 4},
+          "transform": [
+            {"filter": "datum.pct_social_homes >= 0"}
+          ],
+          "encoding": {
+            "text": {"field": "pct_social_homes", "type": "quantitative", "format": "+.0%"},
+            "color": {"value": "#222"}
+          }
+        },
+        {
+          "mark": {"type": "text", "fontSize": 11, "align": "right", "dx": -4},
+          "transform": [
+            {"filter": "datum.pct_social_homes < 0"}
+          ],
+          "encoding": {
+            "text": {"field": "pct_social_homes", "type": "quantitative", "format": "+.0%"},
+            "color": {"value": "#222"}
+          }
         }
       ]
     },
     {
-      "width": 600,
-      "height": 64,
-      "data": {
-        "values": [
-          {
-            "notes": "*Victoria's FDV recording changed in 2018–19, so its rise is not like-for-like.\n†Northern Territory is measured 2018 to 2025: its social housing counts are only comparable from 2018."
-          }
-        ]
-      },
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 11,
-        "color": "#555",
-        "lineBreak": "\n",
-        "lineHeight": 15
-      },
+      "width": 250,
+      "height": 250,
+      "title": {"text": "FDV clients per 10,000 people", "anchor": "start", "fontSize": 12},
       "encoding": {
-        "x": { "value": 0 },
-        "y": { "value": 0 },
-        "text": { "field": "notes", "type": "nominal" }
-      }
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": ["Northern Territory†", "Victoria*", "Western Australia", "Australian Capital Territory", "Queensland", "New South Wales", "South Australia", "Tasmania"],
+          "title": null,
+          "axis": {"labels": false, "ticks": false, "domain": false}
+        },
+        "x": {
+          "field": "pct_fdv_rate",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [-0.35, 0.5]
+          },
+          "axis": {
+            "format": ".0%",
+            "grid": true,
+            "values": [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5]
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "bar",
+            "color": "#c8102e",
+            "height": {"band": 0.65}
+          },
+          "encoding": {
+            "tooltip": [
+              {"field": "state", "title": "Jurisdiction"},
+              {"field": "base_year", "title": "Change measured from", "format": "d"},
+              {"field": "social_homes_start", "title": "Social housing households (start)", "format": ","},
+              {"field": "social_homes_end", "title": "Social housing households (2025)", "format": ","},
+              {"field": "pct_households", "title": "All households, change", "format": "+.0%"},
+              {"field": "fdv_per_10k_start", "title": "FDV clients per 10,000 (start)", "format": ".1f"},
+              {"field": "fdv_per_10k_end", "title": "FDV clients per 10,000 (2025)", "format": ".1f"}
+            ]
+          }
+        },
+        {
+          "mark": {"type": "rule", "color": "#333"},
+          "encoding": {
+            "x": {"datum": 0}
+          }
+        },
+        {
+          "mark": {"type": "text", "fontSize": 11, "align": "left", "dx": 4},
+          "transform": [
+            {"filter": "datum.pct_fdv_rate >= 0"}
+          ],
+          "encoding": {
+            "text": {"field": "pct_fdv_rate", "type": "quantitative", "format": "+.0%"},
+            "color": {"value": "#222"}
+          }
+        },
+        {
+          "mark": {"type": "text", "fontSize": 11, "align": "right", "dx": -4},
+          "transform": [
+            {"filter": "datum.pct_fdv_rate < 0"}
+          ],
+          "encoding": {
+            "text": {"field": "pct_fdv_rate", "type": "quantitative", "format": "+.0%"},
+            "color": {"value": "#222"}
+          }
+        }
+      ]
     }
   ],
-  "config": { "view": { "stroke": null } }
+  "spacing": 30,
+  "config": {
+    "view": {"stroke": null}
+  }
 }
