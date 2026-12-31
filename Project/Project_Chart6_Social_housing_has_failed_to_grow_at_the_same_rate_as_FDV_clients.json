@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": ["Social housing has, in most jurisdictions, failed to grow", "at the same rate as homelessness clients experiencing FDV"],
-    "subtitle": ["Percentage change 2012–2025", "*Victoria: FDV recording changed in 2018–19, so its rise is not like-for-like.", "†Northern Territory is measured 2018–2025: its social housing counts are only comparable from 2018.", "Sources: AIHW Housing assistance in Australia 2026 (table: SOCIALSHARE.1); AIHW Specialist Homelessness Services Collection"],
+    "subtitle": ["Percentage change 2012–2025", "*Victoria: FDV recording changed in 2018–19, so its rise is not like-for-like.", "†Northern Territory is measured 2018–2025: its social housing counts are only comparable from 2018.", "Chart 6 sources: AIHW Housing assistance in Australia 2026 (table: SOCIALSHARE.1); AIHW Specialist Homelessness Services Collection"],
     "anchor": "start",
     "fontSize": 16,
     "subtitleFontSize": 12,

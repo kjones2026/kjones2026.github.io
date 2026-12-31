@@ -32,6 +32,8 @@
     .references li { margin-bottom: 0.6rem; overflow-wrap: anywhere; }
     /* Word count shown above the references */
     .word-total { font-size: 0.9rem; color: var(--muted); margin: 3rem 0 0; }
+    /* Every chart box the same width (vega-embed otherwise shrinks each box to fit its chart) */
+    .chart-row figure.vega-embed { display: block; width: 100%; box-sizing: border-box; }
     #word-count {
       position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
       background: var(--ink); color: var(--white);
@@ -76,49 +78,42 @@
       <div class="chart-row stacked">
 
         <div class="chart-item">
-          <h3>Chart 1</h3>
           <p class="count">Homelessness support clients have increased by approximately 6% nationally since 2022, almost back to pre-COVID levels.</p>
           <figure id="Figure1" aria-label="Chart 1"></figure>
           <ul class="chart-links" id="Links1" aria-label="Links for chart 1"></ul>
         </div>
 
         <div class="chart-item">
-          <h3>Chart 2</h3>
           <p class="count">FDV was the single greatest reason for homelessness clients seeking support (27%), followed by variations of issues with accessing the housing market. Female clients were most affected, with approximately one-third (34%) of all women reporting FDV as their primary reason for seeking help, compared with 16% for men.</p>
           <figure id="Figure2" aria-label="Chart 2"></figure>
           <ul class="chart-links" id="Links2" aria-label="Links for chart 2"></ul>
         </div>
 
         <div class="chart-item">
-          <h3>Chart 3</h3>
           <p class="count">Homelessness clients experiencing FDV per 10,000 people increased in most jurisdictions since 2011–12. Nationally, there was an approximate 8% rise since 2021–22, accounting for about half of the spike in Chart 1.</p>
           <figure id="Figure3" aria-label="Chart 3"></figure>
           <ul class="chart-links" id="Links3" aria-label="Links for chart 3"></ul>
         </div>
 
         <div class="chart-item">
-          <h3>Chart 4</h3>
           <p class="count">While FDV is a key driver for people seeking homelessness support, the experience of homelessness remains highest in rural areas in Australia. Future policy needs to address housing supply alongside FDV support, starting in remote regions.</p>
           <figure id="Figure4" aria-label="Chart 4"></figure>
           <ul class="chart-links" id="Links4" aria-label="Links for chart 4"></ul>
         </div>
 
         <div class="chart-item">
-          <h3>Chart 5</h3>
           <p class="count">This policy implication is supported by reported unmet demand for medium- to long-term housing among homelessness service clients experiencing FDV.</p>
           <figure id="Figure5" aria-label="Chart 5"></figure>
           <ul class="chart-links" id="Links5" aria-label="Links for chart 5"></ul>
         </div>
 
         <div class="chart-item">
-          <h3>Chart 6</h3>
           <p class="count">Social housing is often the most accessible medium- to long-term option for those at risk of or experiencing homelessness. However, the number of FDV clients per 10,000 people has rapidly outgrown social housing in almost every jurisdiction and is likely a contributing factor for unmet needs in chart 5. In 2024, the Federal Government committed to building 20,000 social homes as part of a 40,000-home social and affordable target. By May 2026, less than 4% of those homes had been completed (ANAO, 2026).</p>
           <figure id="Figure6" aria-label="Chart 6"></figure>
           <ul class="chart-links" id="Links6" aria-label="Links for chart 6"></ul>
         </div>
 
         <div class="chart-item">
-          <h3>Chart 7</h3>
           <p class="count">The national housing market is also experiencing an increased and inelastic demand. The cost of rent has increased by about 8% on average over the past 24 months.</p>
           <ul class="count-list"><li class="count">Further research required for Darwin (NT), with focus on best support mechanisms for Indigenous Australians who comprise 30% of jurisdiction’s population (<a href="https://www.qgso.qld.gov.au/issues/2791/population-aboriginal-torres-strait-islander-qlders-20210630.pdf" target="_blank" rel="noopener">source</a>).</li></ul>
           <figure id="Figure7" aria-label="Chart 7"></figure>
@@ -127,7 +122,6 @@
         </div>
 
         <div class="chart-item">
-          <h3>Chart 8</h3>
           <p class="count">Economic theory explains why housing policy is central to this issue. In Farmer and Tiefenthaler’s (1997) bargaining model, a woman stays in a violent relationship only where this is her best alternative outside the relationship. Income, support and housing options shape this consideration.</p>
           <figure id="Figure8" aria-label="Chart 8"></figure>
           <ul class="chart-links" id="Links8" aria-label="Links for chart 8"></ul>
@@ -210,11 +204,44 @@
       { n: 8, file: "Project_Chart8_Affordable_housing_policy_is_essential_to_helping_women_safely_leave_violent_relationships.json", links: [["Economic source", "https://doi.org/10.1080/00346769700000004"], ["Case application source", "https://www.ahuri.edu.au/research/final-reports/311"], "CODE"] }
     ];
 
+    // ---------- Same width for every chart ----------
+    // Each chart file has its own fixed width, so the page works out one width from the size of the white box
+    // and sets it on every chart as it loads. EXTRA is the space each chart's axes, labels and legend need around
+    // the plot area (measured for the current chart files). If you change a chart's axes or legend, adjust its number.
+    const EXTRA = { 1: 69, 2: 10, 3: 257, 4: 285, 5: 204, 6: 191, 7: 145, 8: 30 };
+    const PLOT_PARTS = { 6: 2, 7: 4 };   // chart 6 has two panels side by side; chart 7 has four columns
+
+    function sameWidth(chart, spec) {
+      const figure = document.getElementById("Figure" + chart.n);
+      const target = Math.max(640, figure.clientWidth - 60);          // narrow screens scroll sideways instead of squashing
+      const parts = PLOT_PARTS[chart.n] || 1;
+      const w = Math.max(40, Math.floor((target - EXTRA[chart.n]) / parts));
+      if (chart.n === 6) { spec.hconcat.forEach(function (panel) { panel.width = w; }); }
+      else if (chart.n === 7) { spec.spec.width = w; }
+      else if (chart.n === 2) {
+        spec.width = w;
+        // The doughnut's leader lines and labels are placed from its centre (x = 350 when the chart is 700 wide),
+        // so the centre moves to the middle of the new width.
+        spec.layer.forEach(function (layer) {
+          (layer.transform || []).forEach(function (t) {
+            if (t.calculate && t.calculate.indexOf("350 + ") === 0) { t.calculate = (w / 2) + t.calculate.slice(3); }
+          });
+        });
+      }
+      else { spec.width = w; }
+      return spec;
+    }
+
     // Charts 1 to 6 and 8: one loop embeds them. Chart 7 (rents) is drawn separately below, because it reads the live ABS API.
     charts.forEach(function (chart) {
       const figure = document.getElementById("Figure" + chart.n);
       if (chart.n !== 7) {
-        vegaEmbed("#Figure" + chart.n, CHART_FOLDER + chart.file, { actions: { export: true, source: false, compiled: false, editor: false } })
+        fetch(CHART_FOLDER + chart.file)
+          .then(function (response) { return response.json(); })
+          .then(function (spec) {
+            try { sameWidth(chart, spec); } catch (e) { console.warn("Could not set the width of chart " + chart.n, e); }
+            return vegaEmbed("#Figure" + chart.n, spec, { actions: { export: true, source: false, compiled: false, editor: false } });
+          })
           .catch(function (error) {
             console.error(chart.file, error);
             figure.textContent = "This chart could not be loaded: " + chart.file;
@@ -315,6 +342,7 @@
         console.error("ABS API not reachable, using the saved CSV instead", error);
         note.textContent = "The ABS API could not be reached, so this chart shows the saved copy of the data.";
       }
+      try { sameWidth(charts[6], spec); } catch (e) { console.warn("Could not set the width of chart 7", e); }
       vegaEmbed("#Figure7", spec, { actions: { export: true, source: false, compiled: false, editor: false } });
     }
     drawRents();

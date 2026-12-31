@@ -1,16 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "title": {
-    "text": "Primary reason for seeking help from homelessness services",
-    "anchor": "start",
-    "fontSize": 16,
-    "offset": 8
-  },
+  "title": {"text": "Primary reason for seeking help from homelessness services", "anchor": "start", "fontSize": 16, "offset": 8},
   "width": 700,
   "height": 340,
   "data": {
     "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Project/shs_main_reasons_2024_25.csv",
-    "format": { "type": "csv" }
+    "format": {"type": "csv"}
   },
   "params": [
     {
@@ -18,11 +13,7 @@
       "value": "All clients",
       "bind": {
         "input": "select",
-        "options": [
-          "All clients",
-          "Experiencing homelessness",
-          "At risk of homelessness"
-        ],
+        "options": ["All clients", "Experiencing homelessness", "At risk of homelessness"],
         "name": "Clients "
       }
     },
@@ -39,135 +30,102 @@
   "layer": [
     {
       "transform": [
-        { "filter": "datum.status == statusPick && datum.sex == sexPick" }
+        {"filter": "datum.status == statusPick && datum.sex == sexPick"}
       ],
-      "mark": {
-        "type": "arc",
-        "innerRadius": 55,
-        "outerRadius": 115,
-        "stroke": "white",
-        "strokeWidth": 2
-      },
+      "mark": {"type": "arc", "innerRadius": 55, "outerRadius": 115, "stroke": "white", "strokeWidth": 2},
       "encoding": {
-        "theta": { "field": "clients", "type": "quantitative", "stack": true },
-        "order": { "field": "slice_order", "type": "quantitative" },
+        "theta": {"field": "clients", "type": "quantitative", "stack": true},
+        "order": {"field": "slice_order", "type": "quantitative"},
         "color": {
           "field": "reason",
           "type": "nominal",
           "legend": null,
           "scale": {
-            "domain": [
-              "Family and domestic violence",
-              "Housing crisis",
-              "Inadequate or inappropriate dwelling conditions",
-              "Financial difficulties",
-              "Housing affordability stress",
-              "Relationship/family breakdown",
-              "All other reasons"
-            ],
-            "range": [
-              "#c8102e",
-              "#4d4d4d",
-              "#737373",
-              "#969696",
-              "#b5b5b5",
-              "#cccccc",
-              "#e3e3e3"
-            ]
+            "domain": ["Family and domestic violence", "Housing crisis", "Inadequate or inappropriate dwelling conditions", "Financial difficulties", "Housing affordability stress", "Relationship/family breakdown", "All other reasons"],
+            "range": ["#c8102e", "#4d4d4d", "#737373", "#969696", "#b5b5b5", "#cccccc", "#e3e3e3"]
           }
         },
         "tooltip": [
-          { "field": "reason", "type": "nominal", "title": "Main reason" },
-          { "field": "share", "type": "quantitative", "title": "Share of clients (%)", "format": ".1f" },
-          { "field": "clients", "type": "quantitative", "title": "Clients", "format": "," }
+          {"field": "reason", "type": "nominal", "title": "Main reason"},
+          {"field": "share", "type": "quantitative", "title": "Share of clients (%)", "format": ".1f"},
+          {"field": "clients", "type": "quantitative", "title": "Clients", "format": ","}
         ]
       }
     },
     {
       "transform": [
-        { "filter": "datum.status == statusPick && datum.sex == sexPick" },
+        {"filter": "datum.status == statusPick && datum.sex == sexPick"},
         {
           "stack": "clients",
           "groupby": [],
           "offset": "normalize",
-          "sort": [{ "field": "slice_order", "order": "ascending" }],
+          "sort": [
+            {"field": "slice_order", "order": "ascending"}
+          ],
           "as": ["c0", "c1"]
         },
-        { "calculate": "(datum.c0 + datum.c1) * PI", "as": "mid" },
-        { "calculate": "350 + 115 * sin(datum.mid)", "as": "x1" },
-        { "calculate": "170 - 115 * cos(datum.mid)", "as": "y1" },
-        { "calculate": "350 + 132 * sin(datum.mid)", "as": "x2" },
-        { "calculate": "170 - 132 * cos(datum.mid)", "as": "y2" }
+        {"calculate": "(datum.c0 + datum.c1) * PI", "as": "mid"},
+        {"calculate": "350 + 115 * sin(datum.mid)", "as": "x1"},
+        {"calculate": "170 - 115 * cos(datum.mid)", "as": "y1"},
+        {"calculate": "350 + 132 * sin(datum.mid)", "as": "x2"},
+        {"calculate": "170 - 132 * cos(datum.mid)", "as": "y2"}
       ],
-      "mark": {
-        "type": "rule",
-        "stroke": "#888",
-        "strokeWidth": 1
-      },
+      "mark": {"type": "rule", "stroke": "#888", "strokeWidth": 1},
       "encoding": {
-        "x": { "field": "x1", "type": "quantitative", "scale": null },
-        "y": { "field": "y1", "type": "quantitative", "scale": null },
-        "x2": { "field": "x2" },
-        "y2": { "field": "y2" }
+        "x": {"field": "x1", "type": "quantitative", "scale": null},
+        "y": {"field": "y1", "type": "quantitative", "scale": null},
+        "x2": {"field": "x2"},
+        "y2": {"field": "y2"}
       }
     },
     {
       "transform": [
-        { "filter": "datum.status == statusPick && datum.sex == sexPick" },
+        {"filter": "datum.status == statusPick && datum.sex == sexPick"},
         {
           "stack": "clients",
           "groupby": [],
           "offset": "normalize",
-          "sort": [{ "field": "slice_order", "order": "ascending" }],
+          "sort": [
+            {"field": "slice_order", "order": "ascending"}
+          ],
           "as": ["c0", "c1"]
         },
-        { "calculate": "(datum.c0 + datum.c1) * PI", "as": "mid" },
-        { "calculate": "350 + 138 * sin(datum.mid)", "as": "lx" },
-        { "calculate": "170 - 138 * cos(datum.mid)", "as": "ly" },
-        {
-          "calculate": "datum.short + '\\n' + format(datum.share, '.0f') + '%'",
-          "as": "label"
-        }
+        {"calculate": "(datum.c0 + datum.c1) * PI", "as": "mid"},
+        {"calculate": "350 + 138 * sin(datum.mid)", "as": "lx"},
+        {"calculate": "170 - 138 * cos(datum.mid)", "as": "ly"},
+        {"calculate": "datum.short + '\\n' + format(datum.share, '.0f') + '%'", "as": "label"}
       ],
       "mark": {
         "type": "text",
         "fontSize": 11,
         "lineBreak": "\n",
         "baseline": "middle",
-        "align": { "expr": "sin(datum.mid) >= 0 ? 'left' : 'right'" }
+        "align": {"expr": "sin(datum.mid) >= 0 ? 'left' : 'right'"}
       },
       "encoding": {
-        "x": { "field": "lx", "type": "quantitative", "scale": null },
-        "y": { "field": "ly", "type": "quantitative", "scale": null },
-        "text": { "field": "label", "type": "nominal" }
+        "x": {"field": "lx", "type": "quantitative", "scale": null},
+        "y": {"field": "ly", "type": "quantitative", "scale": null},
+        "text": {"field": "label", "type": "nominal"}
       }
     },
     {
-      "data": { "values": [{ "i": 0 }] },
-      "transform": [
-        {
-          "calculate": "statusPick + ', ' + sexPick + ' (2024–25)' + '\\n' + 'Source: AIHW, Specialist Homelessness Services Annual Report 2024–25 (tables: CLIENTS.22, CLIENTS.23)'",
-          "as": "sub"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 12,
-        "fontStyle": "italic",
-        "color": "#444",
-        "lineBreak": "\n",
-        "lineHeight": 16
+      "data": {
+        "values": [
+          {"i": 0}
+        ]
       },
+      "transform": [
+        {"calculate": "statusPick + ', ' + sexPick + ' (2024–25)' + '\\n' + 'Chart 2 source: AIHW, Specialist Homelessness Services Annual Report 2024–25 (tables: CLIENTS.22, CLIENTS.23)'", "as": "sub"}
+      ],
+      "mark": {"type": "text", "align": "left", "baseline": "top", "fontSize": 12, "fontStyle": "italic", "color": "#444", "lineBreak": "\n", "lineHeight": 16},
       "encoding": {
-        "x": { "value": 0 },
-        "y": { "value": -34 },
-        "text": { "field": "sub", "type": "nominal" }
+        "x": {"value": 0},
+        "y": {"value": -34},
+        "text": {"field": "sub", "type": "nominal"}
       }
     }
   ],
   "config": {
-    "view": { "stroke": null }
+    "view": {"stroke": null}
   }
 }
