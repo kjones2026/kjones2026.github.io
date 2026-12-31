@@ -17,9 +17,13 @@
 
   <style>
     /* Small additions for this page only */
-    .chart-item { max-width: 100%; }
+    /* Text and charts share one column width. Change --column to make both narrower together (for example 56rem). */
+    :root { --column: 100%; }
+    main p, main ul, main ol { max-width: var(--column); }
+    .small { max-width: var(--column); }
+    .chart-item { max-width: var(--column); }
     .chart-item figure { max-width: 100%; overflow-x: auto; }   /* wide charts scroll instead of overflowing */
-    .count-list { max-width: 42rem; padding-left: 1.25rem; margin: 0.5rem 0 1rem; }
+    .count-list { padding-left: 1.25rem; margin: 0.5rem 0 1rem; }
     /* The bubbles under each chart: Source, Code, Colab notebook */
     .chart-links { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .chart-links a {
@@ -28,7 +32,7 @@
     }
     .chart-links a:hover { background: var(--ink); color: var(--paper); }
     /* Numbered reference list: number sits inline, wrapped lines run flush left (no hanging indent); not counted in the word limit */
-    .references { list-style: decimal inside; padding: 0; max-width: 42rem; }
+    .references { list-style: decimal inside; padding: 0; }
     .references li { margin-bottom: 0.6rem; overflow-wrap: anywhere; }
     /* Word count shown above the references */
     .word-total { font-size: 0.9rem; color: var(--muted); margin: 3rem 0 0; }
