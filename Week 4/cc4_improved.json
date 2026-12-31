@@ -1,70 +1,37 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "Africa's 2022 peak is the highest of any region since 2005",
-    "subtitle": [
-      "Deaths in armed conflicts by region where they occurred, 2005 to 2025. Every region is shown on the same scale.",
-      "Colours match the bar chart above. 2026 is left out because only part of the year has been recorded."
-    ],
+    "text": "Europe’s 2024 peak is the highest of these four regions since 2005",
+    "subtitle": ["Deaths in armed conflicts by region where they occurred, 2005 to 2025. Every region is shown on the same scale.", "Colours match the bar chart above. 2026 is left out because only part of the year has been recorded."],
     "anchor": "start",
     "fontSize": 16
   },
-  "data": {
-    "url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Week%204/cc4_conflict_deaths.csv"
-  },
+  "data": {"url": "https://raw.githubusercontent.com/kjones2026/kjones2026.github.io/refs/heads/main/Week%204/cc4_conflict_deaths.csv"},
   "transform": [
     {
       "filter": {
         "field": "Entity",
-        "oneOf": [
-          "Africa (UCDP)",
-          "Middle East (UCDP)",
-          "Europe (UCDP)",
-          "Asia and Oceania (UCDP)",
-          "Americas (UCDP)"
-        ]
+        "oneOf": ["Middle East (UCDP)", "Europe (UCDP)", "Asia and Oceania (UCDP)", "Americas (UCDP)"]
       }
     },
-    {
-      "calculate": "datum['Deaths in armed conflicts']",
-      "as": "deaths"
-    },
-    {
-      "calculate": "replace(datum.Entity, ' (UCDP)', '')",
-      "as": "region"
-    },
-    {
-      "filter": "datum.Year >= 2005 && datum.Year <= 2025"
-    }
+    {"calculate": "datum['Deaths in armed conflicts']", "as": "deaths"},
+    {"calculate": "replace(datum.Entity, ' (UCDP)', '')", "as": "region"},
+    {"filter": "datum.Year >= 2005 && datum.Year <= 2025"}
   ],
   "facet": {
     "field": "region",
     "type": "nominal",
-    "sort": [
-      "Africa",
-      "Middle East",
-      "Europe",
-      "Asia and Oceania",
-      "Americas"
-    ],
+    "sort": ["Middle East", "Europe", "Asia and Oceania", "Americas"],
     "title": null,
-    "header": {
-      "labelFontSize": 13,
-      "labelFontWeight": "bold",
-      "labelAnchor": "start",
-      "labelOrient": "top"
-    }
+    "header": {"labelFontSize": 13, "labelFontWeight": "bold", "labelAnchor": "start", "labelOrient": "top"}
   },
-  "columns": 3,
+  "columns": 2,
   "spec": {
-    "width": 210,
+    "width": 300,
     "height": 140,
     "layer": [
       {
-        "mark": {
-          "type": "area",
-          "opacity": 0.9
-        },
+        "mark": {"type": "area", "opacity": 0.9},
         "encoding": {
           "x": {
             "field": "Year",
@@ -72,58 +39,31 @@
             "axis": {
               "title": null,
               "format": "d",
-              "values": [
-                2005,
-                2010,
-                2015,
-                2020,
-                2025
-              ],
+              "values": [2005, 2010, 2015, 2020, 2025],
               "grid": false
             }
           },
           "y": {
             "field": "deaths",
             "type": "quantitative",
-            "axis": {
-              "title": "Deaths per year",
-              "format": "~s"
-            },
+            "axis": {"title": "Deaths per year", "format": "~s"},
             "scale": {
-              "domain": [
-                0,
-                200000
-              ]
+              "domain": [0, 110000]
             }
           },
           "color": {
             "field": "region",
             "type": "nominal",
             "scale": {
-              "domain": [
-                "Asia and Oceania",
-                "Middle East",
-                "Europe",
-                "Americas",
-                "Africa"
-              ],
-              "range": [
-                "#2A9D8F",
-                "#C9A66B",
-                "#6B84B2",
-                "#E8857A",
-                "#9C6B98"
-              ]
+              "domain": ["Asia and Oceania", "Middle East", "Europe", "Americas"],
+              "range": ["#2A9D8F", "#C9A66B", "#6B84B2", "#E8857A"]
             },
             "legend": null
           }
         }
       },
       {
-        "mark": {
-          "type": "line",
-          "strokeWidth": 1.5
-        },
+        "mark": {"type": "line", "strokeWidth": 1.5},
         "encoding": {
           "x": {
             "field": "Year",
@@ -131,77 +71,37 @@
             "axis": {
               "title": null,
               "format": "d",
-              "values": [
-                2005,
-                2010,
-                2015,
-                2020,
-                2025
-              ],
+              "values": [2005, 2010, 2015, 2020, 2025],
               "grid": false
             }
           },
           "y": {
             "field": "deaths",
             "type": "quantitative",
-            "axis": {
-              "title": "Deaths per year",
-              "format": "~s"
-            },
+            "axis": {"title": "Deaths per year", "format": "~s"},
             "scale": {
-              "domain": [
-                0,
-                200000
-              ]
+              "domain": [0, 110000]
             }
           },
           "color": {
             "field": "region",
             "type": "nominal",
             "scale": {
-              "domain": [
-                "Asia and Oceania",
-                "Middle East",
-                "Europe",
-                "Americas",
-                "Africa"
-              ],
-              "range": [
-                "#2A9D8F",
-                "#C9A66B",
-                "#6B84B2",
-                "#E8857A",
-                "#9C6B98"
-              ]
+              "domain": ["Asia and Oceania", "Middle East", "Europe", "Americas"],
+              "range": ["#2A9D8F", "#C9A66B", "#6B84B2", "#E8857A"]
             },
             "legend": null
           },
           "tooltip": [
-            {
-              "field": "region",
-              "type": "nominal",
-              "title": "Region"
-            },
-            {
-              "field": "Year",
-              "type": "quantitative",
-              "title": "Year",
-              "format": "d"
-            },
-            {
-              "field": "deaths",
-              "type": "quantitative",
-              "title": "Deaths",
-              "format": ","
-            }
+            {"field": "region", "type": "nominal", "title": "Region"},
+            {"field": "Year", "type": "quantitative", "title": "Year", "format": "d"},
+            {"field": "deaths", "type": "quantitative", "title": "Deaths", "format": ","}
           ]
         }
       }
     ]
   },
   "config": {
-    "view": {
-      "strokeWidth": 0
-    }
+    "view": {"strokeWidth": 0}
   }
 }

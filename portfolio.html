@@ -46,7 +46,7 @@
       <div class="chart-description">
         <h2>CC1. Hosting. Display charts in your own site.</h2>
         <p>
-          In Week 1 I set up VS Code and GitHub, and published my first portfolio page.
+          In week 1, I set up VS Code and GitHub, and published my first portfolio page.
           The two charts below were provided as starting examples. My task was to embed
           them into my own page, which involved linking each chart's Vega-Lite
           specification to a <code>&lt;figure&gt;</code> element on the page using a matching id.
@@ -71,14 +71,14 @@
         <h2>CC2. Building. Create your own visualisations</h2>
         <p>
           This week I built two separate charts using the “create” tool in Economics Observatory.
-          The first chart showed a steep jump in renewable energy in Australia, which an area chart strongly communicates. 
+          The first chart showed a steep jump in renewable energy in Australia, which a filled in area chart most strongly communicated.
           The second chart used real wage figures, so there were minor changes year to year and a bar chart was easier to read and interpret these.
         </p>
       </div>
 
       <div class="chart-row stacked">
         <div class="chart-item">
-          <h3>Chart 1:Renewable Energy in Australia</h3>
+          <h3>Chart 1: Renewable Energy in Australia</h3>
           <figure id="Figure3"></figure>
         </div>
         <div class="chart-item">
@@ -139,15 +139,11 @@
           <h3>Replicated chart</h3>
           <figure id="Figure8"></figure>
           <p>
-            I replicated the chart by downloading the CSV from Our World in Data and saving it
-            to my GitHub repository. The dates did not need amending, as the data only contains
-            years rather than full dates. I created a <code>deaths</code> field from the original
-            <code>Deaths in armed conflicts</code> column using a calculate step, for simplicity.
-            I then wrote a Vega-Lite JSON file in VS Code (<code>cc4_replica.json</code>) that
-            loads the CSV, filters it to four regions, and tidies the region names. It uses a
-            stacked bar mark, with Americas at the bottom, and I styled it to match the
-            original: white background, serif title, dashed grid lines, alternate-year labels
-            and similar colours. I embedded it with <code>vegaEmbed</code>.
+            I downloaded Our World in Data csv to my GitHub repository. I created a <code>deaths</code> field
+            from the original <code>Deaths in armed conflicts</code> column using a calculate step, for simplicity.
+            Then I wrote a Vega-Lite JSON file in VS Code (<code>cc4_replica.json</code>) that loads the CSV,
+            filters it to four regions, and tidies the region names. It uses a stacked bar mark, which I styled
+            it to match the original.
           </p>
         </div>
 
@@ -156,7 +152,9 @@
           <h3>Improved chart</h3>
           <figure id="Figure9"></figure>
           <p>
-            I switched to lines for 2005 to 2025, replaced end labels with a legend, used colour-blind-safe colours, dropped incomplete 2026, and rewrote the title.
+            I broke out the regions to make it easier to digest easily. I also kept data within a 10-year period
+            (2005-2025), dropped incomplete and potentially misleading 2026 data, and rewrote the title so the
+            take-away was clear.
           </p>
         </div>
 
@@ -226,9 +224,8 @@
         <h2>CC6. Loops. Build a UK devolution dashboard</h2>
         <p>
           Median gross weekly pay for full-time employees in Cardiff, Manchester, Birmingham,
-          Liverpool, Leeds and Greater London, 2008 to 2025 (ONS Annual Survey of Hours and
-          Earnings, via the Nomis API). A Python loop in Colab downloaded one JSON file per
-          place, and a JavaScript loop embeds the six charts.
+          Liverpool, Leeds and Greater London, 2008 to 2025. A Python loop in Colab downloaded
+          one JSON file per place, and a JavaScript loop embeds the six charts.
         </p>
         <p>
           <a href="Week%206/DevolutionDashboard.html">Open the devolution dashboard</a> |
@@ -244,12 +241,9 @@
       <div class="chart-description">
         <h2>CC7. Maps. Base maps and choropleths</h2>
         <p>
-          Two maps of median gross weekly pay for full-time employees living in each place, April 2025
-          (ONS Annual Survey of Hours and Earnings, downloaded through the Nomis API). The coordinates
-          map shows 12 major cities in England, Scotland and Wales. The choropleth shades all 12 UK
-          regions: the nine English regions plus Scotland, Wales and Northern Ireland. Belfast is
-          missing from the coordinates map because Northern Ireland's districts are not in the Nomis
-          council list.
+          Two maps of median gross weekly pay for full-time employees living in each place, April 2025.
+          The coordinates map shows 12 major cities in England, Scotland and Wales. The choropleth shades
+          all 12 UK regions: the nine English regions plus Scotland, Wales and Northern Ireland.
         </p>
         <p>
           <a href="https://colab.research.google.com/drive/1BoZa35xA532LpQRNP3lyHsZYc7wCYgWv?usp=sharing">
@@ -283,7 +277,7 @@
       <div class="chart-description">
         <h2>CC8. Big Data. Extracting a story from millions of prices</h2>
         <p>
-          Restaurant main course meals 2017-2026
+          Restaurant main course meals 2017-2026.
         </p>
         <p>
           <a href="https://colab.research.google.com/drive/1uopW98XnSOL_YO5Rhed8C7kQklIjL0Ph?usp=sharing">
@@ -317,28 +311,25 @@
       </div>
     </section>
 
-    <!-- CC9 (Week 9) -->
+    <!-- CC9 (Week 9): charts 2 and 4 from the project -->
     <section>
       <div class="chart-description">
         <h2>CC9. Two interactive charts</h2>
-        <p>
-          <em>[Write a sentence or two on what these two charts are and where they are used in the project.]</em>
-        </p>
       </div>
 
       <div class="chart-row stacked">
         <div class="chart-item">
-          <h3>Chart 1: Area dropdown, start-year slider</h3>
+          <h3>Chart 1: Primary reason for seeking help (two dropdowns)</h3>
           <figure id="Figure17"></figure>
           <p>
-            <em>[Describe the interactivity and what it lets the reader see.]</em>
+            Family Domestic Violence in Australia was the single greatest reason for people seeking homelessness support (27%).
           </p>
         </div>
         <div class="chart-item">
-          <h3>Chart 2: One dropdown linking a map and a line chart</h3>
+          <h3>Chart 2: Homelessness map (zoom-to dropdown)</h3>
           <figure id="Figure18"></figure>
           <p>
-            <em>[Describe the interactivity and what it lets the reader see.]</em>
+            While FDV is a key driver for people seeking homelessness support, the experience of homelessness remains highest in rural areas in Australia.
           </p>
         </div>
       </div>
@@ -348,9 +339,6 @@
     <section>
       <div class="chart-description">
         <h2>CC10. Advanced analytics and machine learning</h2>
-        <p>
-          <em>[Optional: one sentence introducing the two parts below.]</em>
-        </p>
       </div>
 
       <div class="chart-row stacked">
@@ -359,9 +347,6 @@
         <div class="chart-item">
           <h3>Advanced analytics chart: military spending and AUKUS</h3>
           <figure id="Figure19"></figure>
-          <p>
-            <em>[Write a short description of what this chart shows, in your own words.]</em>
-          </p>
         </div>
 
         <!-- 2. Machine learning -->
@@ -369,12 +354,12 @@
           <h3>Machine learning: what predicts male life expectancy in Glasgow?</h3>
           <p>
             <strong>Hypothesis:</strong>
-            <em>[Paste your own hypothesis here, 25 words or fewer.]</em>
+            I hypothesise that income deprivation and disability will likely predict male life expectancy in Glasgow neighbourhoods more than employment and child poverty.
           </p>
           <img src="Week%2010/cc10_chart2.png" alt="Bar chart of the change in predicted male life expectancy per standard deviation increase in four deprivation measures. Child poverty has the largest negative effect." style="max-width:100%;">
           <p>
             <strong>Comment:</strong>
-            <em>[Paste your own comment here, 25 words or fewer.]</em>
+            My hypothesis was not supported. Instead, child poverty had the greatest impact, associated with a reduced male life expectancy of almost 3-years.
           </p>
           <p>
             <a href="https://colab.research.google.com/drive/1-j49DD55dUgNvgogdrYmsLqIvz6qh7sk?usp=sharing">
@@ -420,9 +405,9 @@
     let chart15 = "Week%208/cc8_2_restaurant_mains_distribution.json";
     let chart16 = "Week%208/cc8_3_restaurant_mains_map.json";
 
-    // Week 9: the two interactive charts are the project's chart 1 and linked map
-    let chart17 = "Project/project_chart1_shs_clients.json";
-        let chart18 = "Project/project_chart3_homeless_map.json";
+    // Week 9: the two interactive charts are charts 2 and 4 from the project
+    let chart17 = "Project/Project_Chart2_Primary_reason_for_seeking_help_from_homelessness_services.json";
+    let chart18 = "Project/Project_Chart4_People_experiencing_homelessness_by_region.json";
 
     // Week 10: advanced analytics chart (the machine learning chart is an image above)
     let chart19 = "Week%2010/chart_cc10_aukus.json";
