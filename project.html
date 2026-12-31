@@ -44,6 +44,7 @@
     <nav class="nav" aria-label="Main">
       <a class="nav-name" href="index.html">Billie Jones</a>
       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
         <li><a href="project.html" aria-current="page">Project</a></li>
         <li><a href="portfolio.html">Portfolio Tasks</a></li>
       </ul>
@@ -123,15 +124,19 @@
           <ul class="chart-links" id="Links7" aria-label="Links for chart 7"></ul>
         </div>
 
-        <div class="chart-item" id="conclusions">
+        <div class="chart-item">
           <h3>Chart 8</h3>
           <p class="count">Economic theory explains why housing policy is central to this issue. In Farmer and Tiefenthaler’s (1997) bargaining model, a woman stays in a violent relationship only where this is her best alternative outside the relationship. Income, support and housing options shape this consideration.</p>
           <figure id="Figure8" aria-label="Chart 8"></figure>
           <ul class="chart-links" id="Links8" aria-label="Links for chart 8"></ul>
-          <p class="count">This theory is consistent with the project’s findings: FDV client numbers are rising while social housing is growing slowly, which points to housing as a key constraint. More social and affordable housing would give women leaving violent relationships a safer place to go.</p>
         </div>
 
       </div>
+    </section>
+
+    <section id="conclusions">
+      <h2>Conclusion</h2>
+      <p class="count">Farmer and Tiefenthaler’s (1997) theory is consistent with the project’s findings: FDV client numbers are rising while social housing is growing slowly, which points to housing as a key constraint. More social and affordable housing would give women leaving violent relationships a safer place to go.</p>
     </section>
 
     <section id="data">
@@ -143,7 +148,7 @@
 
     <section id="tools">
       <h2>Tools</h2>
-      <p class="count">I used Python (pandas, openpyxl, requests) in Google Colab to clean, create, and save bespoke csv files from the large government datasets. I then built the charts using Vega-Lite. All raw excel data, csv files and json files have been embedded on my GitHub Repository under ‘Project’.</p>
+      <p class="count">I used Python (pandas, openpyxl, requests) in Google Colab to clean, create, and save bespoke csv files from the large government datasets. I then built the charts using Vega-Lite. All raw excel data, csv files and json files have been embedded on my <a href="https://github.com/kjones2026/kjones2026.github.io">GitHub Repository</a> under ‘Project’.</p>
       <p class="count">There were a few challenges to overcome.</p>
       <ol class="count-list">
         <li class="count">AIHW doesn’t allow automatic download of excel files, so raw workbooks needed to be stored in the Repository and then loaded for use.</li>
@@ -172,12 +177,23 @@
   <script>
     // ---------- Where things live (change these three lines if the repository is renamed) ----------
     const GITHUB_FILES = "https://github.com/kjones2026/kjones2026.github.io/blob/main/Project/";
-    const COLAB_FILES  = "https://colab.research.google.com/github/kjones2026/kjones2026.github.io/blob/main/Project/Colab_Notebooks/";
+    const COLAB_FILES  = "https://colab.research.google.com/github/kjones2026/kjones2026.github.io/blob/main/Project/";
     const CHART_FOLDER = "Project/";
+
+    // Colab notebooks. Paste each notebook's Colab share link between the quotes ("Anyone with the link" - Viewer).
+    // Leave a line empty ("") to use the notebook stored in the repository instead (Project/<chart file name>.ipynb).
+    const COLAB_LINKS = {
+      1: "",
+      2: "",
+      3: "",
+      4: "",
+      5: "",
+      6: ""
+    };
 
     // ---------- The eight charts, in order ----------
     // links: each [label, address] becomes a bubble under the chart. "CODE" links to this chart's Vega-Lite JSON on GitHub;
-    // "COLAB" opens this chart's notebook (same file name, ending .ipynb) in Google Colab straight from GitHub.
+    // "COLAB" opens this chart's notebook (same file name, ending .ipynb, stored in the Project folder) in Google Colab straight from GitHub.
     // To add or change a bubble, edit the links list. Use an empty address to hide a bubble.
     const charts = [
       { n: 1, file: "Project_Chart1_Demand_for_specialist_homelessness_services.json", links: [["Source", "https://www.aihw.gov.au/reports/homelessness-services/specialist-homelessness-services-annual-report-24"], "CODE", "COLAB"] },
@@ -206,12 +222,12 @@
       chart.links.forEach(function (link) {
         let label, url;
         if (link === "CODE") { label = "Code"; url = GITHUB_FILES + chart.file; }
-        else if (link === "COLAB") { label = "Colab notebook"; url = COLAB_FILES + chart.file.replace(".json", ".ipynb"); }
+        else if (link === "COLAB") { label = "Colab notebook"; url = COLAB_LINKS[chart.n] || (COLAB_FILES + chart.file.replace(".json", ".ipynb")); }
         else { label = link[0]; url = link[1]; }
         if (!url) { console.warn("No address for the '" + label + "' bubble under chart " + chart.n); return; }
         const item = document.createElement("li");
         const a = document.createElement("a");
-        a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener";
+        a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener noreferrer"; a.referrerPolicy = "no-referrer";   // no referrer, so sites like AIHW cannot refuse the click
         item.appendChild(a); list.appendChild(item);
       });
     });
